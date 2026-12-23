@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage[skip=4pt]{caption}
+\sloppy
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Closing Open Offshore Wind Cable-Routing Benchmarks via Polyhedral Load-Indexed Cut-and-Branch and Exact Rational Dual Certification},
+  pdfauthor={Anders Houlberg}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{\Large\textbf{Closing Open Offshore Wind Cable-Routing Benchmarks\\
+via Polyhedral Load-Indexed Cut-and-Branch and\\
+Exact Rational Dual Certification}}
+\author{Anders Houlberg\\
+\small Ainders Math Lab, Copenhagen (ORCID: 0009-0001-5943-3957)}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+DTU Wind Energy's \texttt{OptiWindNet RouteSets} database (release \texttt{26.12-v5}) contains 255 distinct non-augmented offshore wind cable-routing instances (across 36 geometries) whose published same-row optimality gap exceeds $0.5\%$ after 3--6\,h of CPLEX 22.1.1 (\texttt{mip\_gap=0.005}) or 1\,h of Gurobi 12.0. The bottleneck is \texttt{OptiWindNet}'s compact single-commodity flow (SCF) formulation, which lacks load-indexed disaggregation, load-layered 2-cycle elimination, load-partition cuts, and rounded capacity inequalities.
+
+Building on load-indexed capacitated spanning-tree and $q$-route formulations~\cite{christofides1981,gouveia1995,uchoa2008}, we implement a polyhedral Cut-and-Branch solver combining feeder-count disjunction with minimum feeder-load fixing, exact 2-cycle-free radial balance, branched superadditive node and arc-dominance cuts, and root separation of rounded and extended capacity cuts. In a controlled same-hardware benchmark on 10 flagship instances (Apple M4 Max, 4 threads, cold-start HiGHS 1.16.1~\cite{huangfu2018}), a verified SCF re-implementation closes $0/10$ within 120\,s ($1.35\%$--$6.72\%$ dual gaps to optimum or best published incumbent; $1.35\%$--$6.15\%$ across the 9 closed instances), whereas our formulation closes $9/10$ in $7.1$\,s--$96.8$\,s and beats same-row 3--6\,h CPLEX dual bounds on $10/10$ at the root LP alone ($0.94$\,s--$5.31$\,s). Across a complete purposive suite of \textbf{67 distinct open instances} spanning 24 built/planned farms (66 CPLEX-only, 1 CPLEX+Gurobi; all 67 published CPLEX runs warmstarted), we close \textbf{30 instances} across 14 European farms (26 unmodified-site, 4 \texttt{.1\_OSS} variants) to $0.00\%$ gap under each instance's exact database feeder limit---including all 10 same-row open Danish instances (27/30 overall and 8/10 Danish strictly $>0.5\%$ even against cross-topology branched bounds)---with cumulative cross-hardware wall-clock ratios of $86{\times}$--$2{,}885\times$ (median $390\times$). Seven closures carry solver-free exact rational Neumaier--Shcherbina B\&B dual-bound certificates verified under \texttt{python3 -O} to gap $\mathrm{UB}-\mathrm{LB} \in [7.93\times 10^{-11}, 4.94\times 10^{-8}]$\,m (strictly distinguishing positive-tolerance bound certification from zero-gap exact optimality). Routing all 32 closed or improved-objective solutions through \texttt{PathFinder} (\texttt{validate\_routeset}: $0$ errors) yields 7 crossing-free physical networks strictly shorter than every same-topology database entry (up to 1,290.34\,m shorter on \emph{Seagreen}), while transparently documenting 4 closures with longer post-detour lengths.
+\end{abstract}
+
+\section{Introduction and Exact Scope}
+
+Inter-array collection systems represent a major capital-expenditure component of offshore wind farms. In the Wind-Farm Cable-Routing Problem (WFCRP)~\cite{bauer2015,pillai2015,fischetti2018,cazzaro2022,alencar2026ejor}, $T$ wind turbine generators (WTGs) are connected to $R$ offshore substations (OSS) via a forest of radial paths or branched trees such that each feeder carries at most $k$ turbines and total cable length is minimized without cable crossings. Bauer and Lysgaard~\cite{bauer2015} first modeled radial layout design as a planar open vehicle routing problem, Pillai et al.~\cite{pillai2015} incorporated seabed obstacles via MILP, and Fischetti and Pisinger~\cite{fischetti2018} and Cazzaro and Pisinger~\cite{cazzaro2022} developed branch-and-cut and matheuristic frameworks incorporating power losses and obstacles.
+
+DTU Wind and Energy Systems released \texttt{OptiWindNet}~\cite{alencar2026ejor} and the \texttt{OptiWindNet RouteSets} database~\cite{alencar2026wes,alencar2026zenodo} (release \texttt{26.12-v5}, uncompressed SQLite file MD5 \texttt{780e1dc9\allowbreak df1d57b6\allowbreak 641d5d04\allowbreak afe2f4ed}, CC-BY-4.0), which decouples topological routing over an expanded constrained Delaunay triangulation $A$ from post-hoc feeder detouring (\texttt{feeder\_route = segmented}). Across all non-augmented entries in \texttt{RouteSets} v5, \textbf{255 distinct deduplicated instances} carry a published same-row optimality gap exceeding $0.5\%$. CPLEX 22.1.1 runs used \texttt{mip\_gap = 0.005}, so most database entries at $\le 0.50\%$ terminated upon reaching that tolerance rather than proven $0.00\%$ optimality (52 of 2,106 non-augmented CPLEX rows reached $\approx 0\%$ gap with status \texttt{optimal}, e.g., IDs~185, 186, 188); Gurobi 12.0 runs on non-augmented geometries used a 1\,h time limit, and 6 of the 7 open Gurobi rows used \texttt{mip\_gap = 0.04} (including 3 Gurobi-only open instances outside our 67-instance suite: \emph{Borssele.1\_OSS} $k=8$, \emph{Gwynt y Mor.1\_OSS} $k=6$, and \emph{London Array.1\_OSS} $k=6$). By site category, these 255 instances span \textbf{36 distinct geometries}: \textbf{122 instances on 23 unmodified built/planned wind farms}, \textbf{105 instances on 9 modified single-substation or solid-border variants} (\texttt{.1\_OSS} / \texttt{.solid}), and \textbf{28 instances on 4 hypothetical literature sites} (\texttt{Cazzaro-2022G-*}, \texttt{Yi-2019*}), with the largest database-wide gaps reaching $4.96\%$ on \emph{Hornsea One.1\_OSS}, $4.50\%$ on \emph{Belwind}, $4.39\%$ on \emph{London Array} (branched $k=10$), $3.21\%$ on \emph{Hornsea Two West}, $2.82\%$ on \emph{Cazzaro-2022G-210.solid.1\_OSS}, $2.77\%$ on \emph{London Array.1\_OSS}, and $2.55\%$ on \emph{Borssele.1\_OSS}. Among Danish offshore wind farms in the database, \emph{Horns Rev 2}, \emph{Horns Rev 3}, \emph{Kriegers Flak A}, \emph{Kriegers Flak B}, \emph{Nysted}, and \emph{Thor} terminated at $\le 0.50\%$, leaving 10 instances across \emph{Horns Rev 1} (5), \emph{R\o{}dsand 2} (1), and \emph{Anholt} (4) with same-row gap $>0.5\%$.
+
+\paragraph{Exact Methodological Boundaries.}
+\begin{enumerate}
+\item \textbf{Model fidelity, feeder limits, and pre-/post-detour separation:} Optimality claims apply strictly to the exact \texttt{OptiWindNet} MILP (reference checkout commit \texttt{664de870}) over the expanded Delaunay candidate graph $A$ from \texttt{make\_planar\_\allowbreak embedding}, with \texttt{feeder\_route = segmented}, \texttt{balanced = 0}, unit inflows, crossing list \texttt{edgeset\_edgeXing\_iter(\allowbreak A.graph['diagonals'])}, and each database instance's exact feeder upper bound $F_{\max}$. Crucially, \textbf{all 28 closed radial instances} (including Tier-1 certificate \emph{Tr\'eport} ID~34351) enforce the database constraint \texttt{max\_feeders = "min+1"} ($F \le F_{\min}+1$), whereas all 2 closed branched instances (\emph{Horns Rev 1} IDs~105 and~128) have unbounded $F_{\max}=\infty$. On 20 of the 28 closed radial instances, the $F \ge F_{\min}+2$ root LP bound already prunes larger feeder counts (verified in \texttt{src/check\_fmin2\_pruning.py}, \texttt{fmin2\_pruning\_check.json}), while on 8 (IDs~36527, 32580, 36981, 34351, 35348, 35900, 33251, 45785) the base $F \ge F_{\min}+2$ root LP alone does not prune higher feeder counts, so optimality is established under the database constraint \texttt{max\_feeders = "min+1"}. Under \texttt{segmented} routing, the native MILP enforces the Delaunay diagonal conflict list \texttt{edgeset\_edgeXing\_iter(A.graph['diagonals'])} on terminal edges while straight feeders may cross terminal edges and are detoured afterward by \texttt{PathFinder}; because the native diagonal list omits occasional non-diagonal straight-segment intersections (e.g., on \emph{Hornsea One} ID~95 the diagonal list omits the crossing pair $(48,54)$--$(51,57)$), we separate native MILP feasibility, independent straight-segment exact rational intersection checking (0 crossings on all 7 Tier-1 certificates and all 30 closures), and contour-aware \texttt{PathFinder} physical geometry; we report both pre-detour MILP objectives (\texttt{routeset.objective}) and \texttt{PathFinder}-routed physical crossing-free lengths (\texttt{routeset.length}, validated via \texttt{validate\_routeset}) for all 32 closed or improved-objective solutions.
+\item \textbf{Same-row vs.\ cross-topology published bounds:} Because every radial network is also a valid branched network, the published branched CPLEX dual bound on the same $(\text{nodes\_id}, k)$ is also a valid lower bound for radial (assuming identical $A$). Checking cross-topology bounds brings 3 of our 28 closed radial instances to $\le 0.50\%$ prior gap---\emph{Horns Rev 1} $k=7$ ($0.342\%$), \emph{Race Bank.1\_OSS} $k=6$ ($0.396\%$), and \emph{R\o{}dsand 2} $k=6$ ($0.500\%$)---leaving \textbf{27/30} (and \textbf{8/10 Danish}) strictly $>0.5\%$ even against cross-topology bounds, while all 30 are closed to $0.00\%$.
+\item \textbf{Tier-1 vs.\ Tier-2 certification:} Following verified integer-programming practice~\cite{neumaier2004,cheung2017}, we distinguish \textbf{Tier-1 solver-free exact rational certificates} (7 instances whose entire B\&B tree is verified in pure Python \texttt{Fraction} arithmetic under \texttt{python3 -O} with zero trust in HiGHS) from \textbf{Tier-2 HiGHS closures} (23 instances solved to \texttt{mip\_rel\_gap=0, mip\_abs\_gap=1e-6} with independent exact rational primal verification and exact rational root-LP dual bounds).
+\item \textbf{Baseline provenance and warmstarts:} Across our 67-instance suite, 66 instances have \texttt{MILP.pyomo.cplex} (CPLEX 22.1.1, 3--6\,h) as their sole exact baseline and 1 (\emph{Amrumbank West} branched $k=11$, ID~22166) has both CPLEX 22.1.1 (6\,h) and Gurobi 12.0 (1\,h, tighter bound). Every published CPLEX baseline in our 67-instance suite was warmstarted (\textbf{56 from \texttt{baselines.hgs}} and \textbf{11 from \texttt{OBEW}}; elsewhere in the 255-instance database, 18 CPLEX rows omit warmstart metadata), whereas all our benchmark HiGHS runs start 100\% cold. Thread counts are recorded for 56/67 CPLEX baselines (12 or 24 threads; 11 omit \texttt{threads}), and 18 come from earlier \texttt{OptiWindNet} builds (49 from \texttt{v0.1.4-14}, 18 from \texttt{interarray-0.0.1-*}). Reconstructing $A$ from \texttt{RouteSets} v5 reproduces \texttt{routeset.objective} to $<10^{-4}$\,m on \textbf{59/67} stored layouts; 8 rows (IDs~105, 95, 3057, 22170, 32580, 36971, 40467, 45866) store a layout whose pre-detour cost is $2.4$--$687.6$\,m higher than \texttt{routeset.objective} (recorded in \texttt{misc['pool\_entry']} for IDs~32580, 36971, 40467, 45866; unannotated in \texttt{misc} for the other four). Cross-hardware wall-clock ratios use our \emph{cumulative} Phase~A+B benchmark time and are complemented by a controlled same-hardware, same-solver, same-4-thread HiGHS 1.16.1 benchmark.
+\end{enumerate}
+
+\section{Polyhedral Formulation and Exact Certification}
+
+Let $T_0=\{0,\dots,T-1\}$ and $R_0=\{-R,\dots,-1\}$ be terminals and substations, $E_T \subseteq \binom{T_0}{2}$ undirected terminal edges of $A$ with lengths $c_{uv}>0$, $d_{ur}>0$ root distances, $k \in \mathbb{Z}_{\ge 2}$ capacity, $F_{\min}=\lceil T/k\rceil$, $F_{\max} \in \mathbb{Z}_{\ge F_{\min}} \cup \{\infty\}$, and $\mathcal{X}$ terminal-edge crossing sets. A feasible network selects directed arcs $x_{uv} \in \{0,1\}$ oriented toward roots so every $u \in T_0$ has out-degree $1$, each subtree has size $\le k$, total feeders $F \in [F_{\min}, F_{\max}]$, at most one edge is active per $X \in \mathcal{X}$, and (if \texttt{radial}) every $u \in T_0$ has in-degree $\le 1$.
+
+\paragraph{Why SCF Fails.}
+\texttt{OptiWindNet}'s \texttt{make\_min\_\allowbreak length\_model} pairs $x_{uv} \in \{0,1\}$ (with $x_{uv}+x_{vu}\le 1$) and continuous single-commodity flow $f_{uv} \in [x_{uv}, (k-1)x_{uv}]$ (or $[x_{ur}, kx_{ur}]$ on feeders). Because its LP relaxation lacks integer ceiling rounding ($\lceil |S|/k \rceil$) on subset outflows, load-layered 2-cycle elimination, and load-partition cuts, it suffers $5.34\%\text{--}12.91\%$ root LP gaps on flagship Northern European offshore wind farms (Table~\ref{tab:ablation}).
+
+\subsection{Feeder-Count Disjunction and Load-Indexed Models}
+
+\begin{theorem}[Feeder-Count Disjunction and Minimum Feeder Load]\label{thm:fdisj}
+Partition feasible feeder counts into disjoint intervals covering $[F_{\min}, F_{\max}]$ (specifically $F=F_{\min}$, $F=F_{\min}+1$, and $F \ge F_{\min}+2$ when $F_{\max}=\infty$). In any branch with finite upper bound $F \le F_{\mathrm{ub}}$, every active feeder carries load
+\begin{equation}
+q_{ur} \;\ge\; \ell(F_{\mathrm{ub}}) \;:=\; \max\!\bigl(1,\; T - (F_{\mathrm{ub}} - 1)k\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let active feeder loads be $q_1,\dots,q_F \in \{1,\dots,k\}$ with $\sum_{j=1}^F q_j = T$ and $F \le F_{\mathrm{ub}}$. For any $i$, $\sum_{j\neq i} q_j \le (F-1)k \le (F_{\mathrm{ub}}-1)k$, hence $q_i \ge \max(1, T-(F_{\mathrm{ub}}-1)k) = \ell(F_{\mathrm{ub}})$. Fixing $y_{ur}^q = 0$ for $q < \ell(F_{\mathrm{ub}})$ is valid.
+\end{proof}
+
+\begin{proposition}[Nearest-Root Reduction]\label{prop:nearest}
+Under \texttt{feeder\_route = segmented}, \texttt{balanced = 0}, and absence of per-substation feeder or load limits, restricting each terminal $u$ to $r^*(u) \in \arg\min_{r \in R_0} d_{ur}$ preserves the exact optimal value.
+\end{proposition}
+\begin{proof}
+Feeders do not enter $\mathcal{X}$ and no constraint distinguishes roots; redirecting any feeder $(u,r)$ to $(u,r^*(u))$ preserves feasibility without increasing cost. (\texttt{OptiWindNet} applies an equivalent reduction in \texttt{\_core.py}; it removes columns only when $R \ge 2$, whereas all 30 closed instances have $R=1$.)
+\end{proof}
+
+Following the load-indexed and hop-indexed spanning-tree literature~\cite{gouveia1995,gouveia1998,uchoa2008}, introduce binary variables $y_{uv}^q$ ($q \in \{1,\dots,k-1\}$) for directed terminal arcs and $y_{u,-1}^q$ ($q \in \{\ell(F_{\mathrm{ub}}),\dots,k\}$) for nearest-root feeders indicating that arc $(u,v)$ carries exact subtree load $q$, linked via $x_{uv} = \sum_q y_{uv}^q$, $x_{uv}+x_{vu}\le 1$, and $Y_u^q := \sum_{v \in N(u)} y_{uv}^q + y_{u,-1}^q$ (with $y_{uv}^k \equiv 0$ for $v \in T_0$). We also enumerate maximal crossing cliques $\mathcal{C}$ of the conflict graph induced by $\mathcal{X}$ via Bron--Kerbosch, imposing $\sum_{\{u,v\} \in C} (x_{uv}+x_{vu}) \le 1$.
+
+\begin{theorem}[Exact 2-Cycle-Free Radial Layered Polytope~\cite{christofides1981}]\label{thm:radial}
+For \texttt{topology = radial}, the constraints
+\begin{align}
+\sum_{q=1}^k Y_u^q &= 1 && \forall u \in T_0, \label{eq:rad1}\\
+\sum_{w \in N(u)} y_{wu}^{q-1} &= Y_u^q && \forall u \in T_0,\; q \in \{2,\dots,k\}, \label{eq:rad2}\\
+y_{vu}^{q-1} + y_{uv}^q &\le Y_u^q && \forall \{u,v\} \in E_T \text{ (both ordered pairs } (u,v),(v,u)\text{)},\; q \in \{2,\dots,k-1\}, \label{eq:rad3}
+\end{align}
+define an exact compact LP representation of classical 2-cycle-free $q$-routes~\cite{christofides1981} on $A$.
+\end{theorem}
+\begin{proof}
+In a radial path, a terminal receiving load $q-1$ from a unique predecessor outputs load $q$, giving~\eqref{eq:rad1}--\eqref{eq:rad2} and implying in-degree $\le 1$. At each $(u,q)$, decomposing incoming supply $\{y_{wu}^{q-1}\}_{w \in N(u)}$ into outgoing demand $\{y_{uv}^q\}_{v \in N(u)} \cup \{y_{u,-1}^q\}$ without 2-cycles $(v \to u \to v)$ is a fractional bipartite transportation problem where each source $v$ has at most one forbidden sink (itself). By the fractional max-flow/transportation Hall condition, a valid local flow split exists iff every nonempty source subset $S \subseteq N(u)$ satisfies $\sum_{v \in S} y_{vu}^{q-1} \le \sum_{t \in N_{\mathrm{allowed}}(S)} \text{demand}(t)$. For $|S|=1$ ($S=\{v\}$), $N_{\mathrm{allowed}}(\{v\})$ omits only $v$, yielding $y_{vu}^{q-1} \le Y_u^q - y_{uv}^q$, i.e.~\eqref{eq:rad3}. For $|S| \ge 2$, every sink $t \in N(u) \cup \{-1\}$ is allowed by at least one source in $S$, so $N_{\mathrm{allowed}}(S) = N(u) \cup \{-1\}$ has total demand $Y_u^q = \sum_{w \in N(u)} y_{wu}^{q-1} \ge \sum_{v \in S} y_{vu}^{q-1}$, which holds automatically by~\eqref{eq:rad2}. Finally, because the load index $q$ strictly increases by $+1$ along every terminal transition $(w,q-1)\to(u,q)$, the state-expanded graph over pairs $(u,q)$ (with source arcs at $q=1$ and sink arcs into the root) is a directed acyclic graph; chaining the valid local transportation splits inductively from $q=1$ to $q=k$ therefore decomposes any feasible LP vector globally into a nonnegative (conic) combination of valid 2-cycle-free $q$-routes whose weights sum to the feeder count $F$.
+\end{proof}
+
+For \texttt{topology = branched}, aggregate flow conservation $\sum_q q Y_u^q - \sum_{w,q} q y_{wu}^q = 1$ alone has the \emph{exact same} LP relaxation as SCF (confirmed to $0.00$\,m in Table~\ref{tab:ablation}, L0 vs.\ L1); strengthening requires node-level load-partition inequalities:
+
+\begin{theorem}[Branched Superadditive Node Cuts and Arc-Specific Dominance]\label{thm:branched}
+For any branched solution and every terminal $u \in T_0$:
+\begin{enumerate}
+\item For any superadditive $g:\{0,\dots,k-1\}\to\mathbb{R}_{\ge 0}$ with $g(0)=0$ (we use $g_d(p)=\lfloor p/d \rfloor$ for $d \in \{1,\dots,k-1\}$),
+\begin{equation}\label{eq:superadd}
+\sum_{w \in N(u)} \sum_{p=1}^{k-1} g(p)\, y_{wu}^p \;\le\; \sum_{q=2}^{k} g(q-1)\, Y_u^q.
+\end{equation}
+\item For every neighbor $w \in N(u)$ and load threshold $q \in \{1,\dots,k-1\}$,
+\begin{equation}\label{eq:arcdom}
+\sum_{p=q}^{k-1} y_{wu}^p \;\le\; \sum_{r=q+1}^{k} \Bigl(\sum_{v \in N(u)\setminus\{w\}} y_{uv}^r + y_{u,-1}^r\Bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) If $Y_u^q=1$ and active children carry loads $p_1,\dots,p_m \ge 1$, then $\sum_{i=1}^m p_i = q-1$ and superadditivity gives $\sum_i g(p_i) \le g(q-1)$.
+(2) If arc $(w,u)$ carries load $p \ge q$, then $u$'s subtree contains $u$ plus $w$'s subtree (size $r \ge p+1 \ge q+1$), and acyclicity forbids $(u,w)$, forcing $u$'s unique outgoing arc to enter some $v \neq w$ (or $-1$) with load $r \ge q+1$.
+\end{proof}
+
+\subsection{Dynamic Root Separation: Connectivity, RCIs, and Extended Capacity Cuts}
+
+\begin{theorem}[Chv\'atal--Gomory Extended Capacity Cuts~\cite{uchoa2008}]\label{thm:ext}
+For any nonempty $S \subsetneq T_0$ and positive rational $\rho = a/b$ ($a,b \in \mathbb{Z}_{>0}$),
+\begin{equation}\label{eq:extcut}
+\sum_{a' \in \delta^+(S)} \sum_{q} \lceil \rho q \rceil\, y_{a'}^q \;-\; \sum_{a' \in \delta^-(S)} \sum_{q} \lfloor \rho q \rfloor\, y_{a'}^q \;\ge\; \lceil \rho |S| \rceil
+\end{equation}
+is valid for both radial and branched topologies. Setting $\rho = 1/k$ recovers the Rounded Capacity Inequality (RCI) $x(\delta^+(S)) \ge \lceil |S|/k \rceil$.
+\end{theorem}
+\begin{proof}
+Summing flow conservation over $u \in S$ cancels internal arcs, giving $\sum_{a' \in \delta^+(S)} \sum_q q y_{a'}^q - \sum_{a' \in \delta^-(S)} \sum_q q y_{a'}^q = |S|$. Multiplying by $\rho > 0$ and rounding coefficients up on $\delta^+(S)$ and down on $\delta^-(S)$ cannot decrease the left-hand side (as $y \ge 0$), and integrality of $y$ allows rounding the right-hand side to $\lceil \rho|S|\rceil$. At $\rho=1/k$, every terminal-to-terminal arc has $q \le k-1$, so $\lfloor q/k \rfloor = 0$ and $\lceil q/k \rceil = 1$.
+\end{proof}
+
+At each branch root LP, our separation loop generates: (1) exact connectivity cuts via minimum $u$-to-root cuts; (2) heuristic RCIs via shrinking edges with $\bar{x}_e = x_{uv}+x_{vu}=1$ (exact-safe once subtour constraints hold inside contracted components; every candidate subset $S$ is always verified on the exact unshrunk $\delta^+(S)$), connected components, and greedy max-connectivity growth; and (3) extended capacity cuts~\eqref{eq:extcut} over coprime $a/b$ ($2 \le b \le k$).
+
+\subsection{Solver-Free Exact Rational Dual Certification}
+
+\begin{theorem}[Neumaier--Shcherbina Safe Rational Dual Bounds~\cite{neumaier2004,cheung2017}]\label{thm:ns}
+For a leaf LP $\min \{ c^\top z : \underline{b} \le A z \le \overline{b},\; l \le z \le u \}$ with finite $l,u \in \mathbb{Q}^n$, let $y \in \mathbb{Q}^m$ satisfy $y_i > 0 \Rightarrow \underline{b}_i > -\infty$ and $y_i < 0 \Rightarrow \overline{b}_i < +\infty$. With $d = c - A^\top y \in \mathbb{Q}^n$,
+\begin{equation}
+\mathrm{LB}(y) \;:=\; \sum_{i: y_i > 0} y_i \underline{b}_i + \sum_{i: y_i < 0} y_i \overline{b}_i + \sum_{j=1}^n \min(d_j l_j, d_j u_j) \;\le\; c^\top z
+\end{equation}
+for every feasible $z$. Setting $c=0$ and verifying $\mathrm{LB}(y) > 0$ certifies leaf infeasibility via Farkas' lemma.
+\end{theorem}
+
+Our standalone stdlib-only verifier (\texttt{verify\_\allowbreak certificate.py}, zero solver/OptiWindNet/NumPy imports, explicit \texttt{ValueError} checks immune to \texttt{python3 -O}, strict row-index bounds $0 \le r < m$, strict schema/duplicate-key/non-finite JSON validation, derived feeder-domain check $F_{\min}=\lceil T/k\rceil$, and an enforced $\mathrm{UB}-\mathrm{LB} \le 10^{-4}$\,m dual-bound certification threshold—explicitly labeling positive-gap runs \texttt{CERTIFIED BOUND <=1e-4m} rather than claiming zero-gap exactness unless $\mathrm{UB}-\mathrm{LB} \le 0$) hashes the canonical MILP instance including \texttt{rid}, \texttt{name}, and all terminal coordinates \texttt{VertexC[:T]} (substation, border, and obstacle geometries enter via \texttt{d2roots}, \texttt{E\_T}, and \texttt{crossings}, and are independently reconstructed from raw SQLite tables and cross-checked bit-for-bit against the live Zenodo DB by \texttt{src/verify\_certs\_against\_db.py}), rebuilds every base row and cut witness (cliques, RCIs $S$, extended cuts $(S,a,b)$) in exact Python \texttt{Fraction} arithmetic, checks exhaustive feeder-count and binary-branch coverage, evaluates $\mathrm{LB}(y)$ at every leaf, and checks primal feasibility including general exact rational segment intersection (detecting proper crossings, interior touching, and collinear overlap) on all non-adjacent selected terminal edges. None of the 7 Tier-1 certified solutions (including \emph{Tr\'eport}, which has 6 bent contour edges in $A$) select any bent contour edge; across the 23 Tier-2 closures, three solutions select 1--2 bent contour edges (\emph{Belwind} $k=8$: 1; \emph{Race Bank.1\_OSS} $k=5$: 1; $k=6$: 2), and full physical contour geometry is independently verified with $0$ errors by \texttt{OptiWindNet}'s \texttt{validate\_routeset}.
+
+\section{Computational Experiments and Results}
+
+All computations ran on an Apple M4 Max workstation (16 CPU cores, 64.0\,GB RAM via \texttt{sysctl}) using HiGHS 1.16.1~\cite{huangfu2018}; reported solve times are single cold-start runs and naturally exhibit modest multi-threaded scheduling variance, so wall-clock ratios should be interpreted as order-of-magnitude indicators. MIP solves used \textbf{4 CPU threads}, \texttt{mip\_rel\_gap=0.0}, \texttt{mip\_abs\_gap=1e-6}, and \textbf{100\% cold start}; standalone root LP ablations (Table~\ref{tab:ablation}) ran on 1 thread. A brute-force exactness unit test (\texttt{src/finish\_certs\_and\_tests.py}) across 12 random planar instances ($R \in \{1,2\}$, $k \in \{3,4,5\}$, radial and branched) confirmed that our formulation matches exact brute-force optima to $<10^{-7}$ on 12/12 instances (extending an initial 8-instance $R=1$, $k \in \{3,4\}$ check during solver development). In addition, a dedicated verification test (\texttt{src/test\_rci\_ext\_active\_cert.py}) verified three certification paths directly in exact \texttt{Fraction} arithmetic inside \texttt{verify\_\allowbreak certificate.py}: (i) rebuilding ordered RCI and extended-cut witnesses on \emph{Amrumbank West} $k=6$ with strictly positive dual multipliers ($y_i > 0$ on 4 active RCIs and 5 active extended cuts) lifts the exact lower bound from $69{,}802.36$\,m to $69{,}904.23$\,m ($+101.87$\,m); (ii) multi-round interleaved cut replay on \emph{East Anglia ONE} ID~42335 ($F=14$, 2 rounds, 7 active RCIs and 13 active extended cuts) matches the HiGHS LP bound ($121{,}671.67$\,m) to $4.18\times 10^{-8}$\,m; and (iii) on a minimal 1-variable, 1-row infeasible LP unit test, live HiGHS 1.16.1 3-tuple Farkas dual-ray extraction (\texttt{getDualRay()}) passes exact \texttt{verify\_tree\_node} infeasibility verification (\texttt{farkas\_leaves=1}).
+
+\paragraph{Purposive Suite Selection (67 of 255 Non-Augmented Open Instances) and Development Pilot Disclosure.}
+During early solver development, we first ran a 23-instance, 60\,s warmstarted pilot (retained as historical development log \texttt{step1\_pilot\_results.json}, recorded prior to removing warmstarts via \texttt{ws\_arcs = None} in the shipped cold-start \texttt{src/polyhedral\_solver.py}) to verify feasibility, diagnose a root-LP dual timeout check, and finalize the cold-start solver; pilot runtimes are kept strictly separate from the clean reproducible cold-start benchmark below. Every single one of those 23 pilot instances is included in our final \textbf{67-instance cold-start benchmark suite} (zero excluded pilot instances), spanning \textbf{24 built and planned farms} (60 unmodified-site instances, 7 \texttt{.1\_OSS} instances, 0 hypothetical instances; covering North Sea, Baltic Sea, Kattegat, English Channel, Irish Sea, and Bohai Sea): (i) all 10 same-row open Danish instances (\emph{Horns Rev 1}, \emph{R\o{}dsand 2}, \emph{Anholt}); (ii) all 31 open instances across 13 small/medium or single-open farms (\emph{Tr\'eport}, \emph{Inch Cape}, \emph{Northwind}, \emph{Laoting Bodhi Island}, \emph{Baltic 2}, \emph{Meerwind}, \emph{Race Bank.1\_OSS}, \emph{Dogger Bank A}, \emph{Moray East.1\_OSS}, \emph{Sofia}, \emph{East Anglia ONE}, \emph{Greater Gabbard Inner}, \emph{Hornsea One} $R=3$); and (iii) a 26-instance stress subset spanning hard medium farms (\emph{Belwind} including radial $k=10$, \emph{Amrumbank West} including branched $k=11$), larger radial farms (\emph{West of Duddon Sands}, \emph{Hornsea Two West}, \emph{Sheringham Shoal.1\_OSS}, \emph{Seagreen}, \emph{Rampion}), and multi-substation \emph{Borssele} ($R=2$). Phase~A ran 63 instances (120\,s--240\,s, uniform per-branch split; \emph{Belwind}/\emph{Amrumbank West} radial $k=6,7$ received 180\,s, though \emph{Amrumbank West} $k=6$ finished in $34.5 + 19.5 = 54.0$\,s); Phase~B ran 6 near-closed Phase~A instances plus 4 newly added radial $k=6,7$ instances (180\,s--300\,s, 85\% budget on $F=F_{\min}$). Because this 67-instance suite is purposive rather than uniformly sampled across all 255 open instances, the $30/67$ closure rate should not be extrapolated uniformly to excluded $T \ge 140$ large-$k$ branched farms.
+
+\subsection{Controlled Same-Hardware Baseline and Polyhedral Ablation}
+
+\begin{table}[t]
+\centering
+\caption{Layer-by-layer 1-thread root LP gaps (0 B\&B nodes) and controlled 4-thread HiGHS 1.16.1 comparison (cold start, 120\,s SCF limit) between our standalone HiGHS re-implementation of \texttt{OptiWindNet}'s SCF model (verified by \texttt{src/verify\_scf\_match.py} to match native \texttt{OptiWindNet}'s root LP to max difference $1.25\times 10^{-8}$\,m on all 10/10) and our polyhedral model. All gap percentages are measured consistently as $(z^* - \mathrm{LB})/z^*$ relative to the closed optimum (or published incumbent for still-open \emph{Belwind} branched $k=9$); SCF-HiGHS's own primal--dual gap is shown in parentheses. Columns L0--L5 use the shipped cut separator, whereas the archived \texttt{Ours-HiGHS} MIP column retains the archived pre-fix cold-start benchmark timings.}
+\label{tab:ablation}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}l c r r r r r r r r r r@{}}
+\toprule
+Farm & Topo & $k$ & L0: SCF & L1: LI & L2: +F & L3: +Clq & L4: +2c/SA & L5: +RCI/Ext ($t$) & CPLEX 3--6\,h & SCF-HiGHS (own) & Ours-HiGHS \\
+\midrule
+Horns Rev 1 & rad. & 5 & 5.67\% & 0.09\% & 0.09\% & 0.09\% & 0.09\% & 0.08\% (1.8\,s) & 1.11\% & 1.45\% (2.47\%) & 0.00\% (7.1\,s) \\
+Horns Rev 1 & rad. & 6 & 5.34\% & 0.03\% & 0.01\% & 0.01\% & 0.01\% & 0.01\% (3.4\,s) & 1.24\% & 1.69\% (3.81\%) & 0.00\% (16.0\,s) \\
+Horns Rev 1 & bra. & 5 & 5.67\% & 5.67\% & 5.67\% & 5.67\% & 0.09\% & 0.08\% (0.9\,s) & 0.93\% & 1.43\% (2.10\%) & 0.00\% (11.3\,s) \\
+Horns Rev 1 & bra. & 6 & 5.34\% & 5.34\% & 5.34\% & 5.34\% & 0.01\% & 0.01\% (4.3\,s) & 1.10\% & 1.76\% (3.66\%) & 0.00\% (17.9\,s) \\
+R\o{}dsand 2 & rad. & 6 & 5.86\% & 0.33\% & 0.33\% & 0.33\% & 0.27\% & 0.22\% (2.3\,s) & 1.01\% & 1.75\% (2.93\%) & 0.00\% (12.9\,s) \\
+Anholt & rad. & 6 & 6.87\% & 0.83\% & 0.79\% & 0.79\% & 0.49\% & 0.41\% (4.9\,s) & 0.80\% & 1.35\% (1.97\%) & 0.00\% (39.3\,s) \\
+Race Bank.1\_OSS & rad. & 6 & 6.70\% & 0.43\% & 0.43\% & 0.43\% & 0.41\% & 0.13\% (3.5\,s) & 1.28\% & 1.96\% (3.83\%) & 0.00\% (18.6\,s) \\
+Belwind & rad. & 8 & 12.91\% & 2.15\% & 2.15\% & 2.15\% & 1.66\% & 1.66\% (2.3\,s) & 3.42\% & 6.15\% (7.71\%) & 0.00\% (96.8\,s) \\
+Belwind & bra. & 9 & 12.44\% & 12.44\% & 12.44\% & 12.44\% & 3.03\% & 2.42\% (5.3\,s) & 4.50\% & 6.72\% (9.04\%) & 2.16\% (120.1\,s) \\
+Amrumbank West & rad. & 6 & 8.38\% & 1.07\% & 1.07\% & 1.07\% & 0.81\% & 0.66\% (1.9\,s) & 1.69\% & 2.74\% (3.42\%) & 0.00\% (54.0\,s) \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} isolate the exact formulation effect:
+\begin{enumerate}
+\item \textbf{Controlled Same-Hardware Benchmark:} Using our standalone HiGHS re-implementation of \texttt{OptiWindNet}'s SCF model---verified by \texttt{src/verify\_scf\_match.py} (\texttt{scf\_match\_log.json}) to match native \texttt{OptiWindNet}'s \texttt{make\_min\_\allowbreak length\_model} root LP to max difference $1.25\times 10^{-8}$\,m ($<10^{-7}$\,m) on all 10/10 instances---4-thread HiGHS closes \textbf{0/10} instances within 120\,s (dual gaps to optimum or best published incumbent $1.35\%\text{--}6.72\%$ ($1.35\%$--$6.15\%$ on the 9 closed instances), own primal--dual gaps $1.97\%\text{--}9.04\%$, $12{,}019\text{--}30{,}014$ nodes). On the exact same machine and solver, our polyhedral formulation closes \textbf{9/10} to $0.00\%$ in $7.1$\,s--$96.8$\,s and cuts \emph{Belwind} branched $k=9$'s dual gap to incumbent from $6.72\%$ to $2.16\%$ ($+1{,}678.7$\,m higher dual bound).
+\item \textbf{Exact Layer Contributions:} Our 1-thread L5 root LP ($0.94\,\text{s}\text{--}5.31\,\text{s}$, 0 nodes) strictly beats the same-row CPLEX 22.1.1 3--6\,h dual bound on all 10/10 instances by $+649.8\,\text{m}\text{--}+1{,}169.1$\,m (and on all 10/10 even against cross-topology branched CPLEX bounds, including \emph{Race Bank.1\_OSS} $k=6$ where L5 reaches $101{,}537.1$\,m vs.\ branched CPLEX's $101{,}380.3$\,m). On branched instances, L0 and L1 are identical while Theorem~\ref{thm:branched} (L4) jumps the bound by $+3{,}461$\,m--$+4{,}451$\,m. On radial instances, L1 closes $83.3\%\text{--}99.4\%$ of the SCF root gap, L2 adds feeder-load tightening and prunes secondary $F$ branches, L4 adds up to $+536.0$\,m (\emph{Anholt} $k=6$), and L5 adds up to $+291.1$\,m (\emph{Race Bank.1\_OSS} $k=6$; $+101.9$\,m on \emph{Amrumbank West} $k=6$). Conversely, L3 (Bron--Kerbosch crossing cliques) yields $0.0$\,m root-LP gain on all 10 instances because \texttt{OptiWindNet} already emits all diagonal pairs/triples in $A$; in the archived Phase~A+B MIP runs (recorded prior to fixing a factor-of-2 scaling bug in heuristic contracted-graph weights inside \texttt{separate\_cuts}, which only missed valid cuts without affecting feasibility or optima), root cuts activated on $9/30$ closed instances (with \emph{Race Bank.1\_OSS} $k=6$ closing in $18.6$\,s from a zero-cut root bound of $101{,}246.0$\,m), whereas under the shipped fixed separator used for Table~\ref{tab:ablation}\,L5 and all 7 Tier-1 certificates, ordered RCI/extended cuts activate on $5/7$ Tier-1 certificates and strictly lift 1-thread L5 root bounds on $7/10$ ablation instances.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig2_ablation.pdf}
+\caption{1-thread root LP gap (0 B\&B nodes) across polyhedral layers compared to same-row CPLEX 22.1.1 (3--6\,h B\&B). All 10 flagship instances beat same-row CPLEX's multi-hour dual bound before branching begins.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{30 Non-Augmented Open Instances Closed to 0.00\% and 7 Solver-Free Rational Certificates}
+
+\begin{table}[t]
+\centering
+\caption{All 30 previously open non-augmented offshore wind instances (26 unmodified-site, 4 \texttt{.1\_OSS} variants) from \texttt{OptiWindNet RouteSets} v5 closed to $0.00\%$ gap from 100\% cold start (4-thread HiGHS). All 28 radial instances enforce the database constraint \texttt{max\_feeders = "min+1"} ($F \le F_{\min}+1$); all 2 branched instances (IDs~105, 128) have unbounded $F_{\max}=\infty$. $\dagger$: Tier-1 solver-free exact rational certificate (Table~\ref{tab:certs}); remaining 23 are Tier-2 HiGHS closures with exact rational primal and root-dual checks. $\ddagger$: cross-topology branched CPLEX bound already $\le 0.50\%$ (27/30 strictly $>0.5\%$ even cross-topology). $\ast$: rerun in Phase~B; ``Ours $t$'' and ``Ratio'' use \emph{cumulative} Phase~A+B time (cross-hardware vs.\ warmstarted CPLEX 22.1.1). $\Delta$Obj is pre-detour MILP objective change; $\Delta$Len is \texttt{PathFinder} post-detour crossing-free physical length change vs.\ CPLEX (\texttt{validate\_routeset}: $0$ errors on 30/30).}
+\label{tab:closed30}
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}r l c r c r r r r r r r r r@{}}
+\toprule
+ID & Offshore Wind Farm & Ctry & $T$ & Topo & $k$ & Pub. Obj & Pub. Gap & Pub. $t$ & Opt. Obj & $\Delta$Obj & $\Delta$Len & Ours $t$ & Ratio \\
+\midrule
+105 & Horns Rev 1$^{\dagger}$ & DK & 80 & bra. & 5 & 79,722.82 & 0.93\% & 3.0\,h & 79,722.82 & $0.00$ & $+$448.9 & 11.3\,s & 968$\times$ \\
+128 & Horns Rev 1$^{\dagger}$ & DK & 80 & bra. & 6 & 71,012.61 & 1.13\% & 3.0\,h & 70,990.84 & \textbf{$-$21.77} & \textbf{$-$239.5} & 17.9\,s & 610$\times$ \\
+45865 & Horns Rev 1$^{\dagger}$ & DK & 80 & rad. & 5 & 79,739.95 & 1.13\% & 5.7\,h & 79,722.82 & \textbf{$-$17.13} & $+$29.8 & 7.1\,s & 2,885$\times$ \\
+44414 & Horns Rev 1$^{\dagger}$ & DK & 80 & rad. & 6 & 70,990.84 & 1.24\% & 5.7\,h & 70,990.84 & $0.00$ & $0.0$ & 16.0\,s & 1,276$\times$ \\
+42121 & Horns Rev 1$^{\ddagger}$ & DK & 80 & rad. & 7 & 64,652.77 & 0.52\% & 5.7\,h & 64,652.77 & $0.00$ & $0.0$ & 92.4\,s & 221$\times$ \\
+45876 & R\o{}dsand 2$^{\dagger}$$^{\ddagger}$ & DK & 90 & rad. & 6 & 81,454.91 & 1.01\% & 5.7\,h & 81,454.91 & $0.00$ & $0.0$ & 12.9\,s & 1,576$\times$ \\
+45786 & Anholt & DK & 111 & rad. & 6 & 176,352.79 & 0.80\% & 5.7\,h & 176,352.79 & $0.00$ & $0.0$ & 39.3\,s & 519$\times$ \\
+44774 & Anholt$^{\dagger}$ & DK & 111 & rad. & 7 & 158,360.15 & 0.69\% & 5.7\,h & 158,360.15 & $0.00$ & $0.0$ & 37.6\,s & 543$\times$ \\
+45814 & Anholt & DK & 111 & rad. & 8 & 145,422.67 & 0.74\% & 5.7\,h & 145,422.67 & $0.00$ & $0.0$ & 54.8\,s & 372$\times$ \\
+45758 & Anholt & DK & 111 & rad. & 9 & 136,560.50 & 0.78\% & 5.7\,h & 136,560.50 & $0.00$ & $0.0$ & 223.6\,s$^{\ast}$ & 91$\times$ \\
+36527 & Belwind & BE & 55 & rad. & 6 & 45,162.63 & 2.46\% & 5.7\,h & 45,162.63 & $0.00$ & $0.0$ & 59.2\,s & 344$\times$ \\
+32580 & Belwind & BE & 55 & rad. & 7 & 41,675.95 & 2.64\% & 5.7\,h & 41,675.95 & $0.00$ & $+$341.5 & 129.5\,s & 158$\times$ \\
+36981 & Belwind & BE & 55 & rad. & 8 & 39,111.62 & 3.76\% & 5.7\,h & 38,974.35 & \textbf{$-$137.27} & \textbf{$-$298.2} & 96.8\,s & 211$\times$ \\
+34351 & Tr\'{e}port$^{\dagger}$ & FR & 62 & rad. & 8 & 87,456.67 & 1.03\% & 5.7\,h & 87,456.67 & $0.00$ & $0.0$ & 34.8\,s & 586$\times$ \\
+35182 & Inch Cape & UK & 72 & rad. & 8 & 111,221.37 & 0.60\% & 5.7\,h & 111,221.37 & $0.00$ & $0.0$ & 53.5\,s & 381$\times$ \\
+35263 & Amrumbank West & DE & 80 & rad. & 6 & 70,415.58 & 1.75\% & 5.7\,h & 70,371.55 & \textbf{$-$44.03} & \textbf{$-$101.7} & 54.0\,s & 378$\times$ \\
+34505 & Amrumbank West & DE & 80 & rad. & 7 & 65,663.75 & 1.56\% & 5.7\,h & 65,663.75 & $0.00$ & $0.0$ & 54.5\,s & 375$\times$ \\
+35348 & Amrumbank West & DE & 80 & rad. & 8 & 62,239.34 & 1.51\% & 5.7\,h & 62,239.34 & $0.00$ & $0.0$ & 69.7\,s & 293$\times$ \\
+35056 & Baltic 2 & DE & 80 & rad. & 6 & 65,926.98 & 0.76\% & 5.7\,h & 65,926.98 & $0.00$ & $0.0$ & 25.6\,s & 797$\times$ \\
+35900 & Baltic 2 & DE & 80 & rad. & 8 & 59,411.24 & 0.62\% & 5.7\,h & 59,411.24 & $0.00$ & $0.0$ & 205.2\,s$^{\ast}$ & 99$\times$ \\
+33131 & Meerwind & DE & 80 & rad. & 6 & 75,111.24 & 0.70\% & 5.7\,h & 75,111.24 & $0.00$ & $0.0$ & 38.7\,s & 527$\times$ \\
+33251 & Meerwind & DE & 80 & rad. & 7 & 69,695.80 & 1.04\% & 5.7\,h & 69,695.80 & $0.00$ & $0.0$ & 77.1\,s & 265$\times$ \\
+36658 & Sheringham Shoal.1\_OSS & UK & 88 & rad. & 6 & 72,143.99 & 2.14\% & 5.7\,h & 72,142.87 & \textbf{$-$1.12} & \textbf{$-$2.2} & 51.2\,s & 398$\times$ \\
+33624 & Sheringham Shoal.1\_OSS & UK & 88 & rad. & 7 & 68,367.71 & 1.94\% & 5.7\,h & 68,367.71 & $0.00$ & $0.0$ & 174.9\,s & 117$\times$ \\
+45866 & Race Bank.1\_OSS & UK & 91 & rad. & 5 & 112,285.01 & 1.07\% & 5.7\,h & 112,285.01 & $0.00$ & $+$80.9 & 30.2\,s & 676$\times$ \\
+45840 & Race Bank.1\_OSS$^{\ddagger}$ & UK & 91 & rad. & 6 & 101,783.33 & 1.39\% & 5.7\,h & 101,666.04 & \textbf{$-$117.29} & \textbf{$-$39.0} & 18.6\,s & 1,098$\times$ \\
+45793 & Dogger Bank A & UK & 95 & rad. & 9 & 229,488.84 & 1.09\% & 5.7\,h & 229,488.84 & $0.00$ & $0.0$ & 237.1\,s$^{\ast}$ & 86$\times$ \\
+45461 & Greater Gabbard Inner & UK & 102 & rad. & 6 & 125,188.71 & 0.65\% & 5.7\,h & 125,188.71 & $0.00$ & $0.0$ & 39.4\,s & 518$\times$ \\
+44403 & Greater Gabbard Inner & UK & 102 & rad. & 7 & 118,666.20 & 0.54\% & 5.7\,h & 118,666.20 & $0.00$ & $0.0$ & 112.9\,s & 181$\times$ \\
+45785 & West of Duddon Sands & UK & 108 & rad. & 6 & 110,406.60 & 0.70\% & 5.7\,h & 110,406.60 & $0.00$ & $0.0$ & 50.0\,s & 408$\times$ \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Tier-1 Certification: 7 flagship closures backed by standalone, solver-free exact rational Neumaier--Shcherbina B\&B proof certificates verified under \texttt{python3 -O src/verify\_certificate.py} (0 Farkas leaves; 5/7 certificates exercise ordered multi-round RCI/Ext cuts totaling 98 RCIs and 219 extended cuts; all SHA-256 hashes bind \texttt{rid}, \texttt{name}, and terminal coordinates \texttt{VertexC[:T]} and match the live Zenodo SQLite DB bit-for-bit via \texttt{src/verify\_certs\_against\_db.py}). Column $F_{\max}$ shows the exact database feeder limit enforced by each certificate (\texttt{min+1} on all 5 radial certificates, including \emph{Tr\'eport} ID~34351, and $\infty$ on all 2 branched certificates).}
+\label{tab:certs}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}r l c r c r r r r r l@{}}
+\toprule
+ID & Offshore Wind Farm & Topo & $k$ & $F_{\max}$ & Pub. Gap & Cert. UB (m) & $\Delta$Obj & Dual Leaves & $\mathrm{UB}-\mathrm{LB}$ & Instance SHA-256 \\
+\midrule
+44774 & Anholt & rad. & 7 & $\min\!+\!1$ & 0.69\% & 158,360.1462 & $0.00$\,m & 49 & $4.94\times 10^{-8}$\,m & \texttt{a7d985f98a} \\
+105 & Horns Rev 1 & bra. & 5 & $\infty$ & 0.93\% & 79,722.8244 & $0.00$\,m & 10 & $4.00\times 10^{-8}$\,m & \texttt{5e5a3f35c5} \\
+128 & Horns Rev 1 & bra. & 6 & $\infty$ & 1.13\% & 70,990.8402 & $-$21.77\,m & 4 & $1.44\times 10^{-9}$\,m & \texttt{4315b2ca79} \\
+45865 & Horns Rev 1 & rad. & 5 & $\min\!+\!1$ & 1.13\% & 79,722.8244 & $-$17.13\,m & 9 & $2.62\times 10^{-10}$\,m & \texttt{3fceacede7} \\
+44414 & Horns Rev 1 & rad. & 6 & $\min\!+\!1$ & 1.24\% & 70,990.8402 & $0.00$\,m & 3 & $7.93\times 10^{-11}$\,m & \texttt{8687f2ebfd} \\
+45876 & R\o{}dsand 2 & rad. & 6 & $\min\!+\!1$ & 1.01\% & 81,454.9107 & $0.00$\,m & 34 & $8.20\times 10^{-11}$\,m & \texttt{2e75e4901a} \\
+34351 & Tr\'{e}port & rad. & 8 & $\min\!+\!1$ & 1.03\% & 87,456.6690 & $0.00$\,m & 134 & $8.98\times 10^{-11}$\,m & \texttt{3345c8dbff} \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:closed30} lists all \textbf{30 closed instances} across 14 European farms (26 unmodified-site instances, 4 \texttt{.1\_OSS} instances), including all \textbf{10 Danish instances} with published same-row gap $>0.5\%$ (8 strictly $>0.5\%$ even against cross-topology branched CPLEX bounds; \emph{Horns Rev 1} $5/5$, \emph{R\o{}dsand 2} $1/1$, \emph{Anholt} $4/4$). Using full cumulative Phase~A+B wall-clock time for the 3 rerun closures (\emph{Anholt} $k=9$: $223.6$\,s, $91\times$; \emph{Baltic 2} $k=8$: $205.2$\,s, $99\times$; \emph{Dogger Bank A} $k=9$: $237.1$\,s, $86\times$), cross-hardware wall-clock ratios span $86{\times}\text{--}2{,}885\times$ (median $390\times$, geometric mean $398\times$; Figure~\ref{fig:speedup}). Table~\ref{tab:certs} reports the \textbf{7 Tier-1 solver-free exact rational dual-bound certificates}, certifying $\mathrm{UB}-\mathrm{LB} \le 4.94\times 10^{-8}$\,m ($7.93\times 10^{-11}$\,m--$4.94\times 10^{-8}$\,m) in 3--134 dual leaves (5/7 exercising ordered multi-round RCI/Ext cut witnesses), and Figure~\ref{fig:layouts} visualizes four newly closed North Sea topologies that strictly improve CPLEX 22.1.1's pre-detour MILP objective.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{fig1_layouts.pdf}
+\caption{Four newly closed North Sea topologies (three unmodified farms and the single-substation variant \emph{Race Bank.1\_OSS}) achieving strictly shorter pre-detour MILP objectives than CPLEX 22.1.1's 5.7\,h runs. Solid segments show crossing-free terminal-to-terminal cables in $A$ (drawn straight between endpoints, including two obstacle-detoured contour cables in panel~(b) and one in panel~(c)); dashed segments show straight pre-detour segmented feeders to the OSS (red square), routed around crossings by \texttt{PathFinder} to obtain the physical cable lengths in Tables~\ref{tab:closed30} and~\ref{tab:detours}.}
+\label{fig:layouts}
+\end{figure}
+
+\subsection{Post-Detour Crossing-Free Physical Lengths and Full-Database Audit}
+
+\begin{table}[t]
+\centering
+\caption{Pre-detour MILP objective vs.\ \texttt{OptiWindNet} \texttt{PathFinder} post-detour crossing-free physical length (\texttt{validate\_routeset}: $0$ errors on all 8) for every instance improving CPLEX 22.1.1's objective, checked against ALL rows in \texttt{RouteSets} v5 (including \texttt{baselines.hgs}, \texttt{baselines.lkh}, and cross-topology runs). All 30 closed post-detour $\Delta$Len values appear in Table~\ref{tab:closed30}.}
+\label{tab:detours}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}r l c r c r r r r r r r c@{}}
+\toprule
+ID & Offshore Wind Farm & Topo & $k$ & Status & Pub. Obj & Ours Obj & $\Delta$Obj & Pub. Len & Ours Len & $\Delta$Len & $D$ & $<$DB (Same / Any) \\
+\midrule
+33027 & Seagreen & rad. & 6 & Open & 260,478.65 & 259,968.62 & $-$510.03 & 262,706.38 & 261,416.04 & \textbf{$-$1,290.34} & 9 & Yes / No \\
+36981 & Belwind & rad. & 8 & Closed & 39,111.62 & 38,974.35 & $-$137.27 & 39,381.67 & 39,083.46 & \textbf{$-$298.20} & 3 & Yes / Yes \\
+45840 & Race Bank.1\_OSS & rad. & 6 & Closed & 101,783.33 & 101,666.04 & $-$117.29 & 101,941.49 & 101,902.48 & \textbf{$-$39.01} & 6 & Yes / Yes \\
+36971 & Meerwind & rad. & 9 & Open & 63,213.12 & 63,115.47 & $-$97.65 & 63,224.17 & 63,115.47 & \textbf{$-$108.70} & 0 & Yes / No \\
+35263 & Amrumbank West & rad. & 6 & Closed & 70,415.58 & 70,371.55 & $-$44.03 & 70,490.28 & 70,388.63 & \textbf{$-$101.65} & 2 & Yes / No \\
+128 & Horns Rev 1 & bra. & 6 & Closed & 71,012.61 & 70,990.84 & $-$21.77 & 71,287.62 & 71,048.17 & \textbf{$-$239.46} & 3 & Yes / No \\
+45865 & Horns Rev 1 & rad. & 5 & Closed & 79,739.95 & 79,722.82 & $-$17.13 & 80,559.69 & 80,589.48 & $+$29.79 & 20 & No / No \\
+36658 & Sheringham Shoal.1\_OSS & rad. & 6 & Closed & 72,143.99 & 72,142.87 & $-$1.12 & 72,145.11 & 72,142.87 & \textbf{$-$2.24} & 0 & Yes / No \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+All \textbf{32/32} closed or improved-objective solutions were routed through \texttt{OptiWindNet}'s exact \texttt{G\_from\_S} + \texttt{PathFinder} pipeline and passed \texttt{validate\_routeset} with \textbf{0 errors} (zero physical crossings across all terminal cables and detoured feeders). Combining Tables~\ref{tab:closed30} and~\ref{tab:detours}:
+\begin{itemize}
+\item \textbf{7 strictly shorter crossing-free physical networks beating every same-topology DB entry (CPLEX, HGS, LKH):} Six newly discovered topologies---\emph{Seagreen} radial $k=6$ ($-$1{,}290.34\,m physical, $-$510.03\,m MILP obj), \emph{Belwind} radial $k=8$ ($-$298.20\,m physical, $-$137.27\,m obj), \emph{Meerwind} radial $k=9$ ($-$108.70\,m physical, $D=0$), \emph{Amrumbank West} radial $k=6$ ($-$101.65\,m physical), \emph{Race Bank.1\_OSS} radial $k=6$ ($-$39.01\,m physical), and \emph{Sheringham Shoal.1\_OSS} radial $k=6$ ($-$2.24\,m physical, $D=0$)---plus \emph{Horns Rev 1} branched $k=6$ (ID~128, $-239.46$\,m shorter than branched CPLEX, matching published radial ID~44414 at $71{,}048.17$\,m). Two of these---\textbf{\emph{Belwind} $k=8$ and \emph{Race Bank.1\_OSS} $k=6$}---beat \textbf{every row in the entire \texttt{RouteSets} v5 database across all solvers and both topologies}.
+\item \textbf{Cross-topology equivalence and case-by-case post-detour increases:} For \emph{Horns Rev 1} $k=6$ (ID~128, branched) and $k=5$ (ID~45865, radial), our Tier-1 certified objectives ($70{,}990.84$\,m and $79{,}722.82$\,m) improve their same-topology CPLEX incumbents by $21.77$\,m and $17.13$\,m while matching the published opposite-topology incumbents (ID~44414 radial and ID~105 branched). Across all 30 closed instances (Table~\ref{tab:closed30}), \textbf{4 closed solutions yield longer post-detour physical cable lengths} than CPLEX's stored solution, for three distinct reasons:
+  \begin{enumerate}
+  \item \emph{Recorded CPLEX solution-pool screening} (ID~32580, $+341.51$\,m; ID~45866, $+80.92$\,m): \texttt{misc['pool\_entry']} records non-incumbent pool entries (\texttt{[2, 41728.89]} and \texttt{[1, 112287.43]}) whose pre-detour costs exceed the optimum by $52.94$\,m and $2.43$\,m but yield shorter post-detour lengths.
+  \item \emph{Suboptimal CPLEX incumbent with fewer detours} (ID~45865, $+29.79$\,m): CPLEX's best incumbent (\texttt{pool\_entry=[0, 79739.95]}) missed the pre-detour optimum by $17.13$\,m yet incurred $46.92$\,m less downstream \texttt{PathFinder} detour overhead ($D=18$ vs.\ $D=20$ detour vertices across 11 detoured feeder paths in both layouts, yielding $+29.79$\,m net).
+  \item \emph{Unannotated legacy build layout} (ID~105, $+448.86$\,m): generated under an older build (\texttt{interarray-0.0.1-89}) without pool metadata, storing a layout whose pre-detour cost exceeds \texttt{routeset.objective} by $138.95$\,m while detouring more cheaply.
+  \end{enumerate}
+  Additionally, closed ID~33251 (\emph{Meerwind} $k=7$) ties CPLEX's post-detour length ($\Delta\text{Len}=0.0$\,m) but is $52.17$\,m longer than the shortest same-topology heuristic entry in \texttt{RouteSets} v5. Collectively, these cases illustrate that minimizing pre-detour MILP cost without downstream detour screening does not guarantee minimum post-detour length~\cite{alencar2026ejor}. Separately, on five closed radial instances (IDs~35182, 35263, 35056, 35900, 36658), \texttt{RouteSets} v5 records a same-topology \texttt{baselines.hgs} row whose stored \texttt{routeset.objective} (logged in \texttt{detour\_and\_db\_check.json}) lies $1.3$--$12.2$\,m below our closed MILP objective over $A$; this reflects a discrepancy between the historical HGS run's stored \texttt{routeset.objective} and exact edge-length evaluation over $A$ whose internal historical cause is unresolved from the current repository checkout (for instance, on ID~35900 with $D=0$, historical HGS row~21015 shares the identical zero-detour layout and physical \texttt{routeset.length} of $59{,}411.24$\,m while storing \texttt{routeset.objective} $= 59{,}409.73$\,m). Re-evaluated in $A$, every HGS layout across all 30 closed instances costs at least our closed objective, and on these five instances none beats our \texttt{PathFinder} physical length (while on three of the four post-detour-increase cases listed above---IDs~32580, 45865, and 45866---a same-topology HGS row also achieves a shorter post-detour length).
+\end{itemize}
+
+\subsection{Gap Reductions and Honest Scaling Limitations}
+
+\begin{table}[t]
+\centering
+\caption{12 unclosed instances achieving $>50\%$ combined gap reduction over CPLEX 22.1.1's 5.7--6.0\,h runs. ``Comb.\ Gap'' pairs our HiGHS MIP dual bound (which is at least our Neumaier--Shcherbina safe root dual bound) with $\min(\text{Pub.\ Obj}, \text{Ours Obj})$; ``Ours $t$'' is cumulative Phase~A+B runtime.}
+\label{tab:gapred}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}r l r c r r r r r r r r@{}}
+\toprule
+ID & Offshore Wind Farm & $T$ & Topo & $k$ & Pub. Gap & Cold Gap & Comb. Gap & Red. & $\Delta$Bnd (m) & $\Delta$Obj (m) & Ours $t$ \\
+\midrule
+45848 & Hornsea Two West & 110 & rad. & 6 & 1.97\% & 0.38\% & 0.38\% & $-$80.8\% & $+$3,782.2 & $0.00$ & 360\,s \\
+45816 & Race Bank.1\_OSS & 91 & rad. & 7 & 1.47\% & 0.32\% & 0.32\% & $-$78.3\% & $+$1,085.4 & $0.00$ & 355\,s \\
+45711 & Rampion & 116 & rad. & 6 & 1.23\% & 0.53\% & 0.33\% & $-$73.4\% & $+$1,184.5 & $+$263.3 & 180\,s \\
+40467 & Belwind & 55 & rad. & 10 & 2.66\% & 0.99\% & 0.80\% & $-$69.9\% & $+$650.0 & $+$68.0 & 120\,s \\
+44466 & Hornsea Two West & 110 & rad. & 7 & 2.11\% & 2.94\% & 0.68\% & $-$67.5\% & $+$3,093.7 & $+$5,063.6 & 120\,s \\
+33736 & Meerwind & 80 & rad. & 8 & 2.03\% & 1.32\% & 0.79\% & $-$61.4\% & $+$821.1 & $+$353.0 & 120\,s \\
+33027 & Seagreen & 114 & rad. & 6 & 1.42\% & 0.55\% & 0.55\% & $-$61.0\% & $+$1,744.9 & \textbf{$-$510.03} & 180\,s \\
+36708 & Belwind & 55 & rad. & 9 & 3.25\% & 1.35\% & 1.35\% & $-$58.4\% & $+$698.7 & $0.00$ & 120\,s \\
+40439 & Amrumbank West & 80 & rad. & 10 & 1.82\% & 1.48\% & 0.76\% & $-$58.1\% & $+$614.3 & $+$426.6 & 120\,s \\
+22168 & Belwind & 55 & bra. & 6 & 2.25\% & 1.39\% & 1.03\% & $-$54.3\% & $+$550.9 & $+$166.0 & 120\,s \\
+22174 & Belwind & 55 & bra. & 9 & 4.50\% & 3.09\% & 2.16\% & $-$52.1\% & $+$861.7 & $+$356.5 & 120\,s \\
+42335 & East Anglia ONE & 102 & rad. & 8 & 0.60\% & 0.29\% & 0.29\% & $-$51.3\% & $+$375.6 & $0.00$ & 312\,s \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{fig3_gap_speedup.pdf}
+\caption{(a) Published CPLEX 22.1.1 same-row open gap vs.\ our cumulative cold-start closure time for all 30 closed instances; (b) top 12 cross-hardware wall-clock ratios ($519{\times}\text{--}2{,}885\times$).}
+\label{fig:speedup}
+\end{figure}
+
+Across all \textbf{67} tested instances, we beat the best published exact dual bound (3--6\,h CPLEX or 1\,h Gurobi) on \textbf{52/67} instances, cutting combined gaps by $51.3\%$--$80.8\%$ on 12 unclosed instances (Table~\ref{tab:gapred}, including \emph{Hornsea Two West} $k=6$: $1.97\% \to 0.38\%$, $+3{,}782.2$\,m dual bound, and \emph{Belwind} radial $k=10$: $2.66\% \to 0.80\%$, $+650.0$\,m dual bound).
+
+\paragraph{Honest Limitations (Primal and Dual Failure Audit).}
+Across all 67 cold-start runs, our primal objective is strictly better than warmstarted CPLEX/Gurobi on \textbf{8/67}, equal on \textbf{29/67}, and worse on \textbf{30/67} instances. Our dual bound remains below the best published exact bound on \textbf{15/67} instances:
+\begin{itemize}
+\item \textbf{10 branched instances:} \emph{Amrumbank West} $k=11$ ($T=80$, beating CPLEX 6\,h by $+199.4$\,m while trailing Gurobi 12.0's 1\,h bound by $2.65$\,m), \emph{Meerwind} $k=9$ ($T=80$), \emph{Dogger Bank A} $k=9,11$ ($T=95$), \emph{Greater Gabbard Inner} $k=7,8$ ($T=102$), \emph{Borssele} $k=9,10,11$ ($T=173, R=2$), and \emph{Hornsea One} $k=8$ ($T=174, R=3$). Within the 120\,s cold-start budget, 5 of these runs failed severely, ending with $70.8\%$--$96.8\%$ gaps (\emph{Dogger Bank A} $k=11$: $80.1\%$; \emph{Hornsea One} $R=3$: $70.8\%$; and all three \emph{Borssele} $R=2$ runs: $94.5\%$--$96.8\%$, where the root LP timed out at 30\,s leaving a safe root dual bound of $0$). Thus, for branched networks with $k \ge 7$ and $T \ge 80$, dense node/dominance rows and load symmetry degrade cold-start convergence on most instances ($10/12$ failing to beat the best published bound, though \emph{Amrumbank West} $k=9$ and \emph{Dogger Bank A} $k=8$ still improve CPLEX's bound).
+\item \textbf{5 high-capacity radial instances ($k \ge 9$):} \emph{Laoting Bodhi Island} $k=10$ ($T=75$, China), \emph{Dogger Bank A} $k=10,11$ ($T=95$), \emph{Moray East.1\_OSS} $k=9$ ($T=100$), and \emph{Sofia} $k=10$ ($T=100$), where large static $O(k|E_T|)$ layered LPs slow branch-and-bound node throughput so the 60\,s per-branch cold-start MIP budget expires before surpassing 5.7\,h CPLEX bounds.
+\end{itemize}
+Closing $T \ge 100$ large-$k$ and large branched instances cleanly calls for Branch-Cut-and-Price~\cite{uchoa2008} with $ng$-route/tree pricing~\cite{baldacci2011} and limited-memory rank-1 cuts~\cite{pecin2017}.
+
+\section{Conclusion, Artifact Provenance, and AI Assistance Disclosure}
+
+Strengthening \texttt{OptiWindNet}'s single-commodity flow formulation with load-indexed disaggregation, feeder-count disjunction, exact radial 2-cycle elimination, branched superadditive and arc-dominance cuts, and root capacity separation closes \textbf{30 previously open non-augmented offshore wind instances} (26 unmodified-site, 4 \texttt{.1\_OSS} variants across 14 European farms; 27/30 strictly $>0.5\%$ even against cross-topology branched bounds; all 10 same-row open Danish instances) to $0.00\%$ gap under each instance's exact database feeder limit using 4-thread open-source HiGHS from cold start, outperforms a verified SCF re-implementation decisively under controlled same-hardware conditions ($9/10$ vs.\ $0/10$ closed), delivers \textbf{7 solver-free exact rational Neumaier--Shcherbina certificates} verified under \texttt{python3 -O} to $\mathrm{UB}-\mathrm{LB} \le 4.94\times 10^{-8}$\,m, and yields \textbf{7 strictly shorter \texttt{PathFinder}-validated crossing-free physical cable networks} than every same-topology entry in \texttt{RouteSets} v5 (6 newly discovered topologies, plus \emph{Horns Rev 1} ID~128 matching radial ID~44414).
+
+\paragraph{Artifact Provenance.}
+All input benchmark instances originate from DTU Wind Energy's public Zenodo dataset \texttt{OptiWindNet RouteSets} release \texttt{26.12-v5}~\cite{alencar2026zenodo} (CC-BY-4.0; uncompressed SQLite file \texttt{optiwindnet-\allowbreak routesets-\allowbreak r26.12-v5.sqlite} MD5 \texttt{780e1dc9\allowbreak df1d57b6\allowbreak 641d5d04\allowbreak afe2f4ed}), evaluated against \texttt{DTUWindEnergy/\allowbreak OptiWindNet} commit \texttt{664de870}. Our solver (\texttt{src/\allowbreak polyhedral\_solver.py}), standalone stdlib rational verifier (\texttt{src/\allowbreak verify\_certificate.py}), active-cut test (\texttt{src/\allowbreak test\_rci\_ext\_\allowbreak active\_cert.py}), DB-binding verifier (\texttt{src/\allowbreak verify\_certs\_against\_db.py}), feeder-pruning audit (\texttt{src/\allowbreak check\_fmin2\_pruning.py}, \texttt{fmin2\_pruning\_check.json}), SCF-equivalence verifier and log (\texttt{src/\allowbreak verify\_scf\_match.py}, \texttt{scf\_match\_log.json}), strict RFC~8259 JSON logs, \texttt{README.md}, pinned \texttt{requirements.txt}, and 7 proof certificates are archived in the companion public release repository \url{https://github.com/joangorting/ainders-optiwindnet-north-sea-exact} (tag \texttt{v1.0.0}, MIT license; they are not hosted on DTU's Zenodo record).
+
+\paragraph{AI Assistance Disclosure.}
+This study was directed by Anders Houlberg (Ainders Math Lab, ORCID 0009-0001-5943-3957), who bears full scientific responsibility for all claims and artifacts. AI coding and reasoning systems---Google Gemini, Anthropic Claude, and OpenAI Codex---assisted with polyhedral formulation analysis, solver/verifier software engineering (Python, HiGHS 1.16.1, \texttt{OptiWindNet}, Tectonic 0.17.0), manuscript drafting, and independent adversarial code/proof auditing. Every reported numerical result, database cross-check, \texttt{PathFinder} validation, and exact rational proof certificate was independently executed and verified computationally on local Apple Silicon hardware.
+
+\begin{thebibliography}{14}
+\bibitem{alencar2026ejor}
+M.~Souza de Alencar, T.~G\"o\c{c}men, and N.~A.~Cutululis.
+\newblock Flexible cable routing framework for wind farm collection system optimization.
+\newblock \emph{European Journal of Operational Research}, 329(3):1037--1051, 2026.
+\newblock doi:10.1016/j.ejor.2025.07.069.
+
+\bibitem{alencar2026wes}
+M.~Souza de Alencar, T.~G\"o\c{c}men, and N.~A.~Cutululis.
+\newblock OptiWindNet RouteSets: a solver-diverse benchmark dataset for the offshore wind-farm cable routing problem.
+\newblock \emph{Wind Energy Science Discussions}, preprint, 2026.
+\newblock doi:10.5194/wes-2026-124.
+
+\bibitem{alencar2026zenodo}
+M.~Souza de Alencar.
+\newblock OptiWindNet RouteSets (26.12-v5) [Data set].
+\newblock Zenodo, December 2026. doi:10.5281/zenodo.25504573.
+
+\bibitem{bauer2015}
+J.~Bauer and J.~Lysgaard.
+\newblock The offshore wind farm array cable layout problem: a planar open vehicle routing problem.
+\newblock \emph{Journal of the Operational Research Society}, 66(3):360--368, 2015.
+
+\bibitem{pillai2015}
+A.~C.~Pillai, J.~Chick, L.~Johanning, M.~Khorasanchi, and V.~de~Laleu.
+\newblock Offshore wind farm electrical cable layout optimization.
+\newblock \emph{Engineering Optimization}, 47(12):1689--1708, 2015.
+
+\bibitem{fischetti2018}
+M.~Fischetti and D.~Pisinger.
+\newblock Optimizing wind farm cable routing considering power losses.
+\newblock \emph{European Journal of Operational Research}, 270(3):917--930, 2018.
+
+\bibitem{cazzaro2022}
+D.~Cazzaro and D.~Pisinger.
+\newblock Balanced cable routing for offshore wind farms with obstacles.
+\newblock \emph{Networks}, 80(4):386--406, 2022.
+
+\bibitem{christofides1981}
+N.~Christofides, A.~Mingozzi, and P.~Toth.
+\newblock Exact algorithms for the vehicle routing problem, based on spanning tree and shortest path relaxations.
+\newblock \emph{Mathematical Programming}, 20(1):255--282, 1981.
+
+\bibitem{gouveia1995}
+L.~Gouveia.
+\newblock A $2n$-constraint formulation for the capacitated minimal spanning tree problem.
+\newblock \emph{Operations Research}, 43(1):130--141, 1995.
+
+\bibitem{gouveia1998}
+L.~Gouveia.
+\newblock Using variable redefinition for computing lower bounds for minimum spanning and Steiner trees with hop constraints.
+\newblock \emph{INFORMS Journal on Computing}, 10(2):180--188, 1998.
+
+\bibitem{uchoa2008}
+E.~Uchoa, R.~Fukasawa, J.~Lysgaard, A.~Pessoa, M.~Poggi de Arag\~ao, and D.~Andrade.
+\newblock Robust branch-cut-and-price for the capacitated minimum spanning tree problem over a large extended formulation.
+\newblock \emph{Mathematical Programming}, 112(2):443--472, 2008.
+
+\bibitem{baldacci2011}
+R.~Baldacci, A.~Mingozzi, and R.~Roberti.
+\newblock New route relaxation and pricing strategies for the vehicle routing problem.
+\newblock \emph{Operations Research}, 59(5):1269--1283, 2011.
+
+\bibitem{pecin2017}
+D.~Pecin, A.~Pessoa, M.~Poggi, and E.~Uchoa.
+\newblock Improved branch-cut-and-price for capacitated vehicle routing.
+\newblock \emph{Mathematical Programming Computation}, 9(1):61--100, 2017.
+
+\bibitem{huangfu2018}
+Q.~Huangfu and J.~A.~J.~Hall.
+\newblock Parallelizing the dual revised simplex method.
+\newblock \emph{Mathematical Programming Computation}, 10(1):119--142, 2018.
+
+\bibitem{neumaier2004}
+A.~Neumaier and O.~Shcherbina.
+\newblock Safe bounds in linear and mixed-integer linear programming.
+\newblock \emph{Mathematical Programming}, 99(2):283--296, 2004.
+
+\bibitem{cheung2017}
+K.~K.~H.~Cheung, A.~M.~Gleixner, and D.~E.~Steffy.
+\newblock Verifying integer programming results.
+\newblock In \emph{Integer Programming and Combinatorial Optimization (IPCO 2017)}, LNCS 10328, pp.~148--160. Springer, 2017.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,5423 @@
+{
+  "provenance_version": "archived_pre_fix",
+  "n_total": 67,
+  "n_farms": 24,
+  "n_closed": 30,
+  "n_closed_farms": 14,
+  "danish_total": 10,
+  "danish_closed": 10,
+  "n_beat_primal": 8,
+  "n_equal_primal": 29,
+  "n_worse_primal": 30,
+  "n_beat_dual": 52,
+  "closed_with_cuts": 9,
+  "pub_solvers": [
+    "MILP.pyomo.cplex",
+    "MILP.pyomo.cplex,MILP.pyomo.gurobi"
+  ],
+  "min_cum_ratio_closed": 86.0540537214297,
+  "median_cum_ratio_closed": 389.6300982718937,
+  "geomean_cum_ratio_closed": 397.5256758438924,
+  "max_cum_ratio_closed": 2885.1469947223013,
+  "db_audit": {
+    "total_255": 255,
+    "hypothetical_255": 28,
+    "modified_variants_255": 105,
+    "unmodified_real_255": 122,
+    "suite_total": 67,
+    "suite_modified": 7,
+    "closed30_modified": 4,
+    "closed30_strict_gt05_cross_topo": 27,
+    "danish_strict_gt05_cross_topo": 8,
+    "gurobi_nonaug_timelimits_s": [
+      3600
+    ],
+    "cplex_threads_recorded": 56,
+    "cplex_threads_values": [
+      12,
+      24
+    ],
+    "cplex_warmstarts": {
+      "OBEW": 11,
+      "baselines.hgs": 56
+    },
+    "cross_topo_sub05": {
+      "42121": {
+        "br_bnd": 64431.924775026135,
+        "cross_gap_pct": 0.34159333453522434
+      },
+      "45876": {
+        "br_bnd": 81047.63661633061,
+        "cross_gap_pct": 0.49999937600684974
+      },
+      "45840": {
+        "br_bnd": 101380.30083918899,
+        "cross_gap_pct": 0.39596695151184697
+      }
+    }
+  },
+  "records": [
+    {
+      "rid": 105,
+      "name": "Horns Rev 1",
+      "T": 80,
+      "R": 1,
+      "topology": "branched",
+      "cap": 5,
+      "min_f": 16,
+      "max_f": null,
+      "cplex_obj": 79722.82439174532,
+      "cplex_bnd": 78983.59129399463,
+      "cplex_rt": 10915.124404907227,
+      "cplex_gap_pct": 0.927254024667038,
+      "our_obj": 79722.82439174534,
+      "our_bnd": 79722.82439174534,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 11.273046970367432,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            16,
+            16
+          ],
+          "root_lp0": 79652.02272435874,
+          "root_lp": 79652.02272435874,
+          "safe_root_lb": 79652.02272435871,
+          "obj": 79722.82439174534,
+          "bnd": 79722.82439174534,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 10.463320016860962
+        },
+        {
+          "status": "PrunedByRootDual",
+          "F_range": [
+            17,
+            17
+          ],
+          "root_lp0": 80157.94540962829,
+          "root_lp": 80157.94540962829,
+          "safe_root_lb": 80157.94540962826,
+          "obj": null,
+          "bnd": 80157.94540962826,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 0.4774000644683838
+        },
+        {
+          "status": "PrunedByRootDual",
+          "F_range": [
+            18,
+            null
+          ],
+          "root_lp0": 80737.95938929776,
+          "root_lp": 80737.95938929776,
+          "safe_root_lb": 80737.95938929771,
+          "obj": null,
+          "bnd": 80737.95938929771,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 0.2753479480743408
+        }
+      ],
+      "n_cliques": 302,
+      "tier": "A1_Danish",
+      "pub_best_obj": 79722.82439174532,
+      "pub_best_bnd": 78983.59129399463,
+      "pub_max_rt": 10915.124404907227,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.927254024667038,
+      "instance_sha256": "5e5a3f35c5997e0619178e7383ba350dc1e6c5f4d708ee3ebe45fe5c0ed0c113",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 16,
+        "max_load": 5,
+        "cost_float": 79722.82439174534,
+        "cost_exact_float": 79722.82439174534,
+        "geom_crossings": 0,
+        "num_terminal_edges": 64
+      },
+      "phaseA_runtime": 11.273046970367432,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 11.273046970367432,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 128,
+      "name": "Horns Rev 1",
+      "T": 80,
+      "R": 1,
+      "topology": "branched",
+      "cap": 6,
+      "min_f": 14,
+      "max_f": null,
+      "cplex_obj": 71012.6144359612,
+      "cplex_bnd": 70211.5076771805,
+      "cplex_rt": 10907.431120634079,
+      "cplex_gap_pct": 1.128118947800639,
+      "our_obj": 70990.84017677132,
+      "our_bnd": 70990.84017677131,
+      "our_gap_pct": 2.0498299769564267e-14,
+      "closed": true,
+      "total_runtime": 17.893864154815674,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            14,
+            14
+          ],
+          "root_lp0": 70986.05727326512,
+          "root_lp": 70986.05727326512,
+          "safe_root_lb": 70986.05727326506,
+          "obj": 70990.84017677131,
+          "bnd": 70990.84017677131,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 12.16622805595398
+        },
+        {
+          "status": "PrunedByRootDual",
+          "F_range": [
+            15,
+            15
+          ],
+          "root_lp0": 71407.65339815858,
+          "root_lp": 71407.65339815858,
+          "safe_root_lb": 71407.65339815852,
+          "obj": null,
+          "bnd": 71407.65339815852,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 3.122382879257202
+        },
+        {
+          "status": "PrunedByRootDual",
+          "F_range": [
+            16,
+            null
+          ],
+          "root_lp0": 72018.61987621424,
+          "root_lp": 72018.61987621424,
+          "safe_root_lb": 72018.6198762142,
+          "obj": null,
+          "bnd": 72018.6198762142,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 2.505190849304199
+        }
+      ],
+      "n_cliques": 302,
+      "tier": "A1_Danish",
+      "pub_best_obj": 71012.6144359612,
+      "pub_best_bnd": 70211.5076771805,
+      "pub_max_rt": 10907.431120634079,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.128118947800639,
+      "instance_sha256": "4315b2ca79252dd4eec67d62097a62d648d4ef5eeba51058609b149d96a1022d",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 14,
+        "max_load": 6,
+        "cost_float": 70990.84017677132,
+        "cost_exact_float": 70990.84017677132,
+        "geom_crossings": 0,
+        "num_terminal_edges": 66
+      },
+      "phaseA_runtime": 17.893864154815674,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 17.893864154815674,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45865,
+      "name": "Horns Rev 1",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 5,
+      "min_f": 16,
+      "max_f": 17,
+      "cplex_obj": 79739.95181414593,
+      "cplex_bnd": 78838.35295204834,
+      "cplex_rt": 20400.01690864563,
+      "cplex_gap_pct": 1.1306739489873128,
+      "our_obj": 79722.82439174534,
+      "our_bnd": 79722.82439174304,
+      "our_gap_pct": 2.883995422420115e-12,
+      "closed": true,
+      "total_runtime": 7.070702791213989,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            16,
+            16
+          ],
+          "root_lp0": 79653.08533439907,
+          "root_lp": 79653.08533439907,
+          "safe_root_lb": 79653.08533439905,
+          "obj": 79722.82439174304,
+          "bnd": 79722.82439174304,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 5.3634350299835205
+        },
+        {
+          "status": "PrunedByRootDual",
+          "F_range": [
+            17,
+            17
+          ],
+          "root_lp0": 80160.90113650767,
+          "root_lp": 80160.90113650767,
+          "safe_root_lb": 80160.90113650764,
+          "obj": null,
+          "bnd": 80160.90113650764,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 1.5956590175628662
+        }
+      ],
+      "n_cliques": 302,
+      "tier": "A1_Danish",
+      "pub_best_obj": 79739.95181414593,
+      "pub_best_bnd": 78838.35295204834,
+      "pub_max_rt": 20400.01690864563,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.1306739489873128,
+      "instance_sha256": "3fceacede712f9efc904b87535588f1c66bdc7a8b7d8a4c18eae7847147571b6",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 16,
+        "max_load": 5,
+        "cost_float": 79722.82439174534,
+        "cost_exact_float": 79722.82439174534,
+        "geom_crossings": 0,
+        "num_terminal_edges": 64
+      },
+      "phaseA_runtime": 7.070702791213989,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 7.070702791213989,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 44414,
+      "name": "Horns Rev 1",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 14,
+      "max_f": 15,
+      "cplex_obj": 70990.84017677134,
+      "cplex_bnd": 70111.01846324244,
+      "cplex_rt": 20400.019089221954,
+      "cplex_gap_pct": 1.2393454019393122,
+      "our_obj": 70990.84017677132,
+      "our_bnd": 70990.84017677132,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 15.992508888244629,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            14,
+            14
+          ],
+          "root_lp0": 70986.05727326512,
+          "root_lp": 70986.05727326512,
+          "safe_root_lb": 70986.05727326509,
+          "obj": 70990.84017677132,
+          "bnd": 70990.84017677132,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 11.238316059112549
+        },
+        {
+          "status": "PrunedByRootDual",
+          "F_range": [
+            15,
+            15
+          ],
+          "root_lp0": 71407.65339815858,
+          "root_lp": 71407.65339815858,
+          "safe_root_lb": 71407.65339815855,
+          "obj": null,
+          "bnd": 71407.65339815855,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 4.654700040817261
+        }
+      ],
+      "n_cliques": 302,
+      "tier": "A1_Danish",
+      "pub_best_obj": 70990.84017677134,
+      "pub_best_bnd": 70111.01846324244,
+      "pub_max_rt": 20400.019089221954,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.2393454019393122,
+      "instance_sha256": "8687f2ebfd7389501f03464c82065cc6a7b80147506910da6d0512cfbb536e6e",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 14,
+        "max_load": 6,
+        "cost_float": 70990.84017677132,
+        "cost_exact_float": 70990.84017677132,
+        "geom_crossings": 0,
+        "num_terminal_edges": 66
+      },
+      "phaseA_runtime": 15.992508888244629,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 15.992508888244629,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 42121,
+      "name": "Horns Rev 1",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 7,
+      "min_f": 12,
+      "max_f": 13,
+      "cplex_obj": 64652.77434277315,
+      "cplex_bnd": 64317.42356892485,
+      "cplex_rt": 20400.0206823349,
+      "cplex_gap_pct": 0.5186951020390052,
+      "our_obj": 64652.77434277316,
+      "our_bnd": 64652.77434277281,
+      "our_gap_pct": 5.401871289067781e-13,
+      "closed": true,
+      "total_runtime": 92.42793011665344,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            12,
+            12
+          ],
+          "root_lp0": 64581.81720786658,
+          "root_lp": 64581.81720786658,
+          "safe_root_lb": 64581.81720786652,
+          "obj": 64652.77434277281,
+          "bnd": 64652.77434277281,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 21.33964204788208
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 64579.68394282874,
+          "root_lp": 64579.68394282874,
+          "safe_root_lb": 64579.68394282865,
+          "obj": 64833.75997723833,
+          "bnd": 64833.75997723833,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 70.97548413276672
+        }
+      ],
+      "n_cliques": 302,
+      "tier": "A1_Danish",
+      "pub_best_obj": 64652.77434277315,
+      "pub_best_bnd": 64317.42356892485,
+      "pub_max_rt": 20400.0206823349,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.5186951020390052,
+      "instance_sha256": "1aceaf02d3687a69788f0bd843492e4c228b2a518eb6608fa21b025002084dcf",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 12,
+        "max_load": 7,
+        "cost_float": 64652.77434277316,
+        "cost_exact_float": 64652.774342773155,
+        "geom_crossings": 0,
+        "num_terminal_edges": 68
+      },
+      "phaseA_runtime": 92.42793011665344,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 92.42793011665344,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45876,
+      "name": "R\u00f8dsand 2",
+      "T": 90,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 15,
+      "max_f": 16,
+      "cplex_obj": 81454.91066136437,
+      "cplex_bnd": 80629.67304930193,
+      "cplex_rt": 20400.017591238022,
+      "cplex_gap_pct": 1.0131219902667765,
+      "our_obj": 81454.91066136437,
+      "our_bnd": 81454.91066136437,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 12.943867206573486,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            15,
+            15
+          ],
+          "root_lp0": 81236.74503558688,
+          "root_lp": 81236.74503558688,
+          "safe_root_lb": 81236.74503558684,
+          "obj": 81454.91066136437,
+          "bnd": 81454.91066136437,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 11.260932922363281
+        },
+        {
+          "status": "PrunedByRootDual",
+          "F_range": [
+            16,
+            16
+          ],
+          "root_lp0": 81602.2401748973,
+          "root_lp": 81602.2401748973,
+          "safe_root_lb": 81602.24017489728,
+          "obj": null,
+          "bnd": 81602.24017489728,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 1.6240692138671875
+        }
+      ],
+      "n_cliques": 316,
+      "tier": "A1_Danish",
+      "pub_best_obj": 81454.91066136437,
+      "pub_best_bnd": 80629.67304930193,
+      "pub_max_rt": 20400.017591238022,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.0131219902667765,
+      "instance_sha256": "2e75e4901a1f3be6517393f48ef718940d6a6ec28a9508d6782becfa63855a06",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 15,
+        "max_load": 6,
+        "cost_float": 81454.91066136437,
+        "cost_exact_float": 81454.91066136437,
+        "geom_crossings": 0,
+        "num_terminal_edges": 75
+      },
+      "phaseA_runtime": 12.943867206573486,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 12.943867206573486,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45786,
+      "name": "Anholt",
+      "T": 111,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 19,
+      "max_f": 20,
+      "cplex_obj": 176352.78651570348,
+      "cplex_bnd": 174939.94302613725,
+      "cplex_rt": 20400.019304275513,
+      "cplex_gap_pct": 0.8011461102943377,
+      "our_obj": 176352.78651570363,
+      "our_bnd": 176352.7865157029,
+      "our_gap_pct": 4.125796795127774e-13,
+      "closed": true,
+      "total_runtime": 39.313761711120605,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            19,
+            19
+          ],
+          "root_lp0": 175490.66718435433,
+          "root_lp": 175490.66718435433,
+          "safe_root_lb": 175490.66718435424,
+          "obj": 176352.78651570293,
+          "bnd": 176352.7865157029,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 37.28893184661865
+        },
+        {
+          "status": "PrunedByRootDual",
+          "F_range": [
+            20,
+            20
+          ],
+          "root_lp0": 176624.85773201002,
+          "root_lp": 176624.85773201002,
+          "safe_root_lb": 176624.85773200993,
+          "obj": null,
+          "bnd": 176624.85773200993,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 1.9372169971466064
+        }
+      ],
+      "n_cliques": 313,
+      "tier": "A1_Danish",
+      "pub_best_obj": 176352.78651570348,
+      "pub_best_bnd": 174939.94302613725,
+      "pub_max_rt": 20400.019304275513,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.8011461102943377,
+      "instance_sha256": "8f0101dd31aa5db28ada720a3a1199c7122a7dc3d4e95984ce08ebe4a402a929",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 19,
+        "max_load": 6,
+        "cost_float": 176352.78651570363,
+        "cost_exact_float": 176352.78651570357,
+        "geom_crossings": 0,
+        "num_terminal_edges": 92
+      },
+      "phaseA_runtime": 39.313761711120605,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 39.313761711120605,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 44774,
+      "name": "Anholt",
+      "T": 111,
+      "R": 1,
+      "topology": "radial",
+      "cap": 7,
+      "min_f": 16,
+      "max_f": 17,
+      "cplex_obj": 158360.14622663305,
+      "cplex_bnd": 157270.19000290392,
+      "cplex_rt": 20400.025555372238,
+      "cplex_gap_pct": 0.6882768485002925,
+      "our_obj": 158360.14622663308,
+      "our_bnd": 158360.14622663223,
+      "our_gap_pct": 5.329693760432581e-13,
+      "closed": true,
+      "total_runtime": 37.56110906600952,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            16,
+            16
+          ],
+          "root_lp0": 157959.85593034793,
+          "root_lp": 157959.85593034793,
+          "safe_root_lb": 157959.85593034775,
+          "obj": 158360.14622663223,
+          "bnd": 158360.14622663223,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 31.039350032806396
+        },
+        {
+          "status": "PrunedByRootDual",
+          "F_range": [
+            17,
+            17
+          ],
+          "root_lp0": 159054.40824246986,
+          "root_lp": 159054.40824246986,
+          "safe_root_lb": 159054.40824246965,
+          "obj": null,
+          "bnd": 159054.40824246965,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 6.413894891738892
+        }
+      ],
+      "n_cliques": 313,
+      "tier": "A1_Danish",
+      "pub_best_obj": 158360.14622663305,
+      "pub_best_bnd": 157270.19000290392,
+      "pub_max_rt": 20400.025555372238,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.6882768485002925,
+      "instance_sha256": "a7d985f98a28f6f394ec2a873b872a04fb32049d205d9b96bb44d923ffeeb96c",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 16,
+        "max_load": 7,
+        "cost_float": 158360.14622663308,
+        "cost_exact_float": 158360.14622663305,
+        "geom_crossings": 0,
+        "num_terminal_edges": 95
+      },
+      "phaseA_runtime": 37.56110906600952,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 37.56110906600952,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45814,
+      "name": "Anholt",
+      "T": 111,
+      "R": 1,
+      "topology": "radial",
+      "cap": 8,
+      "min_f": 14,
+      "max_f": 15,
+      "cplex_obj": 145422.66976723034,
+      "cplex_bnd": 144345.98988078645,
+      "cplex_rt": 20400.01777625084,
+      "cplex_gap_pct": 0.7403796726928951,
+      "our_obj": 145422.6697672302,
+      "our_bnd": 145422.6697672302,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 54.84742522239685,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            14,
+            14
+          ],
+          "root_lp0": 144826.13456026846,
+          "root_lp": 144826.13456026846,
+          "safe_root_lb": 144826.13456026826,
+          "obj": 145422.6697672302,
+          "bnd": 145422.6697672302,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 40.09916591644287
+        },
+        {
+          "status": "PrunedByRootDual",
+          "F_range": [
+            15,
+            15
+          ],
+          "root_lp0": 146085.8722080182,
+          "root_lp": 146085.8722080182,
+          "safe_root_lb": 146085.87220801783,
+          "obj": null,
+          "bnd": 146085.87220801783,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 14.644997119903564
+        }
+      ],
+      "n_cliques": 313,
+      "tier": "A1_Danish",
+      "pub_best_obj": 145422.66976723034,
+      "pub_best_bnd": 144345.98988078645,
+      "pub_max_rt": 20400.01777625084,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.7403796726928951,
+      "instance_sha256": "40961534ca57aa03181644760c3a535912f8faaac72f1e4461bdcbea8456baa3",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 14,
+        "max_load": 8,
+        "cost_float": 145422.6697672302,
+        "cost_exact_float": 145422.6697672302,
+        "geom_crossings": 0,
+        "num_terminal_edges": 97
+      },
+      "phaseA_runtime": 54.84742522239685,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 54.84742522239685,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45758,
+      "name": "Anholt",
+      "T": 111,
+      "R": 1,
+      "topology": "radial",
+      "cap": 9,
+      "min_f": 13,
+      "max_f": 14,
+      "our_obj": 136560.49816583903,
+      "our_bnd": 136560.49816583903,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 96.55012774467468,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 135357.72662436913,
+          "root_lp": 135357.72662436913,
+          "safe_root_lb": 135357.7266243686,
+          "obj": 136560.49816583903,
+          "bnd": 136560.49816583903,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 426,
+          "runtime": 90.5812361240387
+        },
+        {
+          "status": "PrunedByRootDual",
+          "F_range": [
+            14,
+            14
+          ],
+          "root_lp0": 136590.31953940517,
+          "root_lp": 136590.31953940517,
+          "safe_root_lb": 136590.31953940488,
+          "obj": null,
+          "bnd": 136590.31953940488,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 5.886073112487793
+        }
+      ],
+      "n_cliques": 313,
+      "tier": "PhaseB_Polish",
+      "pub_best_obj": 136560.49816583903,
+      "pub_best_bnd": 135495.08878447782,
+      "pub_max_rt": 20400.035744190216,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.7801739124203982,
+      "instance_sha256": "48271d3132bb35f68a9ff622ac8df79a0560fb9afd1f84b1e90de3e9c5380f2d",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 13,
+        "max_load": 9,
+        "cost_float": 136560.49816583903,
+        "cost_exact_float": 136560.49816583903,
+        "geom_crossings": 0,
+        "num_terminal_edges": 98
+      },
+      "phaseA_runtime": 127.09054780006409,
+      "phaseB_runtime": 96.55012774467468,
+      "cumulative_runtime": 223.64067554473877,
+      "rerun_in_phaseB": true,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 22168,
+      "name": "Belwind",
+      "T": 55,
+      "R": 1,
+      "topology": "branched",
+      "cap": 6,
+      "min_f": 10,
+      "max_f": 11,
+      "cplex_obj": 45142.81728911231,
+      "cplex_bnd": 44128.756076489306,
+      "cplex_rt": 21764.3390917778,
+      "cplex_gap_pct": 2.2463401123783626,
+      "our_obj": 45308.77656857331,
+      "our_bnd": 44679.66103749706,
+      "our_gap_pct": 1.3885069929533467,
+      "closed": false,
+      "total_runtime": 120.03391695022583,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 44249.1522158804,
+          "root_lp": 44310.97556906868,
+          "safe_root_lb": 44310.97556906861,
+          "obj": 45383.153080962096,
+          "bnd": 44713.12469849713,
+          "n_rci": 1,
+          "n_ext": 3,
+          "nodes": 4147,
+          "runtime": 60.01370692253113
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            11,
+            11
+          ],
+          "root_lp0": 44317.55186995869,
+          "root_lp": 44317.55186995869,
+          "safe_root_lb": 44317.55186995866,
+          "obj": 45308.77656857337,
+          "bnd": 44679.66103749706,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 5009,
+          "runtime": 59.98039889335632
+        }
+      ],
+      "n_cliques": 174,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 45142.81728911231,
+      "pub_best_bnd": 44128.756076489306,
+      "pub_max_rt": 21764.3390917778,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 2.2463401123783626,
+      "instance_sha256": "dd7d0362fc07f95b4e506f9dbc287b24b6c269f7f3cf3b861d0ae5dc7dfa84f8",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 11,
+        "max_load": 6,
+        "cost_float": 45308.77656857331,
+        "cost_exact_float": 45308.776568573325,
+        "geom_crossings": 0,
+        "num_terminal_edges": 44
+      },
+      "phaseA_runtime": 120.03391695022583,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.03391695022583,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 22174,
+      "name": "Belwind",
+      "T": 55,
+      "R": 1,
+      "topology": "branched",
+      "cap": 9,
+      "min_f": 7,
+      "max_f": 8,
+      "cplex_obj": 36800.342776376456,
+      "cplex_bnd": 35145.54328232472,
+      "cplex_rt": 21760.657490730286,
+      "cplex_gap_pct": 4.496695870762425,
+      "our_obj": 37156.84345346703,
+      "our_bnd": 36007.217784842156,
+      "our_gap_pct": 3.093980978401988,
+      "closed": false,
+      "total_runtime": 120.11589908599854,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            7,
+            7
+          ],
+          "root_lp0": 35685.35046845775,
+          "root_lp": 35742.827302200676,
+          "safe_root_lb": 35742.82730219922,
+          "obj": 37454.61642450278,
+          "bnd": 36007.217784842156,
+          "n_rci": 1,
+          "n_ext": 7,
+          "nodes": 1036,
+          "runtime": 60.09420704841614
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            8,
+            8
+          ],
+          "root_lp0": 35706.288657411045,
+          "root_lp": 35706.288657411045,
+          "safe_root_lb": 35706.288657410965,
+          "obj": 37156.84345346705,
+          "bnd": 36009.913938005164,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1630,
+          "runtime": 59.97594380378723
+        }
+      ],
+      "n_cliques": 174,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 36800.342776376456,
+      "pub_best_bnd": 35145.54328232472,
+      "pub_max_rt": 21760.657490730286,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 4.496695870762425,
+      "instance_sha256": "24a4dd07f48137359d9fae490499252104be77d4b26998325408858b2d092b93",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 8,
+        "max_load": 9,
+        "cost_float": 37156.84345346703,
+        "cost_exact_float": 37156.84345346702,
+        "geom_crossings": 0,
+        "num_terminal_edges": 47
+      },
+      "phaseA_runtime": 120.11589908599854,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.11589908599854,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 22170,
+      "name": "Belwind",
+      "T": 55,
+      "R": 1,
+      "topology": "branched",
+      "cap": 11,
+      "min_f": 5,
+      "max_f": 6,
+      "cplex_obj": 33719.177654682324,
+      "cplex_bnd": 32394.709986615366,
+      "cplex_rt": 21743.157455205917,
+      "cplex_gap_pct": 3.927935851908415,
+      "our_obj": 34897.68363023312,
+      "our_bnd": 32881.36932989866,
+      "our_gap_pct": 5.777788353229421,
+      "closed": false,
+      "total_runtime": 120.09391713142395,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            5,
+            5
+          ],
+          "root_lp0": 32647.607987930576,
+          "root_lp": 32647.607987930576,
+          "safe_root_lb": 32647.607987930387,
+          "obj": 35095.88332910485,
+          "bnd": 32968.83583278715,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 672,
+          "runtime": 60.14935922622681
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            6,
+            6
+          ],
+          "root_lp0": 32486.000336830864,
+          "root_lp": 32562.88427104189,
+          "safe_root_lb": 32562.884271041185,
+          "obj": 34897.68363023313,
+          "bnd": 32881.36932989866,
+          "n_rci": 1,
+          "n_ext": 8,
+          "nodes": 639,
+          "runtime": 59.88028287887573
+        }
+      ],
+      "n_cliques": 174,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 33719.177654682324,
+      "pub_best_bnd": 32394.709986615366,
+      "pub_max_rt": 21743.157455205917,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 3.927935851908415,
+      "instance_sha256": "656ced1d6cc0942b6f8bca20d9d8558ff4426d2bb43fe5df877e13d1add72884",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 6,
+        "max_load": 11,
+        "cost_float": 34897.68363023312,
+        "cost_exact_float": 34897.68363023313,
+        "geom_crossings": 0,
+        "num_terminal_edges": 49
+      },
+      "phaseA_runtime": 120.09391713142395,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.09391713142395,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 22175,
+      "name": "Belwind",
+      "T": 55,
+      "R": 1,
+      "topology": "branched",
+      "cap": 12,
+      "min_f": 5,
+      "max_f": 6,
+      "cplex_obj": 32199.380736132684,
+      "cplex_bnd": 31402.781412653563,
+      "cplex_rt": 21739.2944521904,
+      "cplex_gap_pct": 2.4739585211501063,
+      "our_obj": 34134.644647962705,
+      "our_bnd": 31681.737104179563,
+      "our_gap_pct": 7.185976502994125,
+      "closed": false,
+      "total_runtime": 120.16487193107605,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            5,
+            5
+          ],
+          "root_lp0": 31417.758013648297,
+          "root_lp": 31417.758013648297,
+          "safe_root_lb": 31417.75801364815,
+          "obj": null,
+          "bnd": 31747.933104186188,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 22,
+          "runtime": 60.32918882369995
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            6,
+            6
+          ],
+          "root_lp0": 31335.63658581169,
+          "root_lp": 31442.303930373695,
+          "safe_root_lb": 31442.303930370348,
+          "obj": 34134.64464796271,
+          "bnd": 31681.737104179563,
+          "n_rci": 1,
+          "n_ext": 10,
+          "nodes": 375,
+          "runtime": 59.780843019485474
+        }
+      ],
+      "n_cliques": 174,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 32199.380736132684,
+      "pub_best_bnd": 31402.781412653563,
+      "pub_max_rt": 21739.2944521904,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 2.4739585211501063,
+      "instance_sha256": "1f528d6deb7baad4a093c0d835b14183383b35c53238422faf856c4154f005e9",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 6,
+        "max_load": 12,
+        "cost_float": 34134.644647962705,
+        "cost_exact_float": 34134.64464796271,
+        "geom_crossings": 0,
+        "num_terminal_edges": 49
+      },
+      "phaseA_runtime": 120.16487193107605,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.16487193107605,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 36527,
+      "name": "Belwind",
+      "T": 55,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 10,
+      "max_f": 11,
+      "cplex_obj": 45162.634255847006,
+      "cplex_bnd": 44051.591836923966,
+      "cplex_rt": 20400.017285585403,
+      "cplex_gap_pct": 2.460092147479635,
+      "our_obj": 45162.63425585438,
+      "our_bnd": 45162.63425585438,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 59.241394996643066,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 44740.88596779862,
+          "root_lp": 44740.88596779862,
+          "safe_root_lb": 44740.88596779859,
+          "obj": 45375.54604909763,
+          "bnd": 45375.54604909763,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 5549,
+          "runtime": 40.300816774368286
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            11,
+            11
+          ],
+          "root_lp0": 44681.39978132279,
+          "root_lp": 44681.39978132279,
+          "safe_root_lb": 44681.39978132276,
+          "obj": 45162.63425585438,
+          "bnd": 45162.63425585438,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 918,
+          "runtime": 18.889209985733032
+        }
+      ],
+      "n_cliques": 174,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 45162.634255847006,
+      "pub_best_bnd": 44051.591836923966,
+      "pub_max_rt": 20400.017285585403,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 2.460092147479635,
+      "instance_sha256": "de2ec1439cb194fc1a5acd90ff53c0f3a9c599998d0ebf3ef9bb06502fca46f5",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 11,
+        "max_load": 6,
+        "cost_float": 45162.63425585438,
+        "cost_exact_float": 45162.634255854384,
+        "geom_crossings": 0,
+        "num_terminal_edges": 44
+      },
+      "phaseA_runtime": 59.241394996643066,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 59.241394996643066,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 32580,
+      "name": "Belwind",
+      "T": 55,
+      "R": 1,
+      "topology": "radial",
+      "cap": 7,
+      "min_f": 8,
+      "max_f": 9,
+      "cplex_obj": 41675.95354157665,
+      "cplex_bnd": 40575.22707554104,
+      "cplex_rt": 20400.021770954132,
+      "cplex_gap_pct": 2.6411548446936073,
+      "our_obj": 41675.95354158758,
+      "our_bnd": 41675.95354158752,
+      "our_gap_pct": 1.3966725645613166e-13,
+      "closed": true,
+      "total_runtime": 129.4738039970398,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            8,
+            8
+          ],
+          "root_lp0": 41400.89100764793,
+          "root_lp": 41400.89100764793,
+          "safe_root_lb": 41400.891007647886,
+          "obj": 41966.406788952765,
+          "bnd": 41966.406788952765,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 4810,
+          "runtime": 53.453896045684814
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 41066.400045401824,
+          "root_lp": 41066.400045401824,
+          "safe_root_lb": 41066.40004540179,
+          "obj": 41675.95354158752,
+          "bnd": 41675.95354158752,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 7167,
+          "runtime": 75.94803142547607
+        }
+      ],
+      "n_cliques": 174,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 41675.95354157665,
+      "pub_best_bnd": 40575.22707554104,
+      "pub_max_rt": 20400.021770954132,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 2.6411548446936073,
+      "instance_sha256": "80142dede0ba5733250d1348775ccdefd88de199dd6fbe1e21bbb4acf1162fed",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 9,
+        "max_load": 7,
+        "cost_float": 41675.95354158758,
+        "cost_exact_float": 41675.95354158759,
+        "geom_crossings": 0,
+        "num_terminal_edges": 46
+      },
+      "phaseA_runtime": 129.4738039970398,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 129.4738039970398,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 36981,
+      "name": "Belwind",
+      "T": 55,
+      "R": 1,
+      "topology": "radial",
+      "cap": 8,
+      "min_f": 7,
+      "max_f": 8,
+      "cplex_obj": 39111.619971505184,
+      "cplex_bnd": 37640.03146743954,
+      "cplex_rt": 20400.01621365547,
+      "cplex_gap_pct": 3.762535290376033,
+      "our_obj": 38974.35228737921,
+      "our_bnd": 38974.352287374,
+      "our_gap_pct": 1.3366702320906348e-11,
+      "closed": true,
+      "total_runtime": 96.82333183288574,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            7,
+            7
+          ],
+          "root_lp0": 38621.695123370046,
+          "root_lp": 38621.98150494375,
+          "safe_root_lb": 38621.981504942996,
+          "obj": 39233.61166780491,
+          "bnd": 39233.61166780491,
+          "n_rci": 1,
+          "n_ext": 9,
+          "nodes": 2060,
+          "runtime": 45.979655742645264
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            8,
+            8
+          ],
+          "root_lp0": 38325.638549712174,
+          "root_lp": 38325.638549712174,
+          "safe_root_lb": 38325.63854971213,
+          "obj": 38974.352287374,
+          "bnd": 38974.352287374,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 2915,
+          "runtime": 50.80220007896423
+        }
+      ],
+      "n_cliques": 174,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 39111.619971505184,
+      "pub_best_bnd": 37640.03146743954,
+      "pub_max_rt": 20400.01621365547,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 3.762535290376033,
+      "instance_sha256": "523fbc818f95062e5c471d5f06d6c6432aa428d376aaf09276584597d85305ce",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 8,
+        "max_load": 8,
+        "cost_float": 38974.35228737921,
+        "cost_exact_float": 38974.35228737921,
+        "geom_crossings": 0,
+        "num_terminal_edges": 47
+      },
+      "phaseA_runtime": 96.82333183288574,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 96.82333183288574,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 36708,
+      "name": "Belwind",
+      "T": 55,
+      "R": 1,
+      "topology": "radial",
+      "cap": 9,
+      "min_f": 7,
+      "max_f": 8,
+      "cplex_obj": 36817.79688931329,
+      "cplex_bnd": 35620.537255741794,
+      "cplex_rt": 20400.020550489426,
+      "cplex_gap_pct": 3.2518502863462064,
+      "our_obj": 36817.796889323145,
+      "our_bnd": 36319.19538110253,
+      "our_gap_pct": 1.354240477015626,
+      "closed": false,
+      "total_runtime": 120.02696013450623,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            7,
+            7
+          ],
+          "root_lp0": 36232.36314020786,
+          "root_lp": 36232.36314020786,
+          "safe_root_lb": 36232.363140207824,
+          "obj": 37023.76264232779,
+          "bnd": 36453.90449050498,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 2943,
+          "runtime": 60.016639947891235
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            8,
+            8
+          ],
+          "root_lp0": 36071.00538944733,
+          "root_lp": 36071.00538944733,
+          "safe_root_lb": 36071.005389447295,
+          "obj": 36817.79688932309,
+          "bnd": 36319.19538110253,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 3233,
+          "runtime": 59.97297930717468
+        }
+      ],
+      "n_cliques": 174,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 36817.79688931329,
+      "pub_best_bnd": 35620.537255741794,
+      "pub_max_rt": 20400.020550489426,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 3.2518502863462064,
+      "instance_sha256": "989cdc379f1c0d1e5d77ea61b82ce3996924d6ae76eff89e5660a703f6a0c04e",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 8,
+        "max_load": 9,
+        "cost_float": 36817.796889323145,
+        "cost_exact_float": 36817.796889323145,
+        "geom_crossings": 0,
+        "num_terminal_edges": 47
+      },
+      "phaseA_runtime": 120.02696013450623,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.02696013450623,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 40467,
+      "name": "Belwind",
+      "T": 55,
+      "R": 1,
+      "topology": "radial",
+      "cap": 10,
+      "min_f": 6,
+      "max_f": 7,
+      "cplex_obj": 34970.18473207977,
+      "cplex_bnd": 34040.76814435147,
+      "cplex_rt": 20400.02539920807,
+      "cplex_gap_pct": 2.657740000085571,
+      "our_obj": 35038.20997792921,
+      "our_bnd": 34690.74949379766,
+      "our_gap_pct": 0.9916616298333156,
+      "closed": false,
+      "total_runtime": 120.03601288795471,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            6,
+            6
+          ],
+          "root_lp0": 34763.458156415596,
+          "root_lp": 34763.458156415596,
+          "safe_root_lb": 34763.458156415545,
+          "obj": 35377.37767156482,
+          "bnd": 34960.61612076989,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1881,
+          "runtime": 60.02435493469238
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            7,
+            7
+          ],
+          "root_lp0": 34427.634500515764,
+          "root_lp": 34427.634500515764,
+          "safe_root_lb": 34427.63450051566,
+          "obj": 35038.209977929204,
+          "bnd": 34690.74949379766,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1803,
+          "runtime": 59.97180700302124
+        }
+      ],
+      "n_cliques": 174,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 34970.18473207977,
+      "pub_best_bnd": 34040.76814435147,
+      "pub_max_rt": 20400.02539920807,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 2.657740000085571,
+      "instance_sha256": "669a90debb89e2d2362f4d1ff86f8b6767b90f27322a3b7c08d9ecfe21e828ea",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 7,
+        "max_load": 10,
+        "cost_float": 35038.20997792921,
+        "cost_exact_float": 35038.20997792921,
+        "geom_crossings": 0,
+        "num_terminal_edges": 48
+      },
+      "phaseA_runtime": 120.03601288795471,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.03601288795471,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 34351,
+      "name": "Tr\u00e9port",
+      "T": 62,
+      "R": 1,
+      "topology": "radial",
+      "cap": 8,
+      "min_f": 8,
+      "max_f": 9,
+      "cplex_obj": 87456.66895296014,
+      "cplex_bnd": 86552.33066304444,
+      "cplex_rt": 20400.086927890778,
+      "cplex_gap_pct": 1.0340415439354453,
+      "our_obj": 87456.66895296014,
+      "our_bnd": 87456.66895296014,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 34.807852029800415,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            8,
+            8
+          ],
+          "root_lp0": 86737.76782809875,
+          "root_lp": 86737.76782809875,
+          "safe_root_lb": 86737.76782809869,
+          "obj": 87456.66895296014,
+          "bnd": 87456.66895296014,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 17.35503578186035
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 86827.57758495005,
+          "root_lp": 86827.57758495005,
+          "safe_root_lb": 86827.57758494998,
+          "obj": 87534.72759441652,
+          "bnd": 87534.72759441652,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 17.416794776916504
+        }
+      ],
+      "n_cliques": 200,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 87456.66895296014,
+      "pub_best_bnd": 86552.33066304444,
+      "pub_max_rt": 20400.086927890778,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.0340415439354453,
+      "instance_sha256": "3345c8dbff4280da1bd849cdf6c817ed65fded0325727af3835706491c293ce0",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 8,
+        "max_load": 8,
+        "cost_float": 87456.66895296014,
+        "cost_exact_float": 87456.66895296014,
+        "geom_crossings": 0,
+        "num_terminal_edges": 54
+      },
+      "phaseA_runtime": 34.807852029800415,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 34.807852029800415,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 35182,
+      "name": "Inch Cape",
+      "T": 72,
+      "R": 1,
+      "topology": "radial",
+      "cap": 8,
+      "min_f": 9,
+      "max_f": 10,
+      "cplex_obj": 111221.3739201088,
+      "cplex_bnd": 110559.5942914868,
+      "cplex_rt": 20400.06148123741,
+      "cplex_gap_pct": 0.5950111973057965,
+      "our_obj": 111221.37392168485,
+      "our_bnd": 111221.37392168447,
+      "our_gap_pct": 3.401772362603149e-13,
+      "closed": true,
+      "total_runtime": 53.540743827819824,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 110396.44315772089,
+          "root_lp": 110396.44315772089,
+          "safe_root_lb": 110396.44315772054,
+          "obj": 111497.52937406744,
+          "bnd": 111497.52937406744,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 32.16010594367981
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 110390.90191787276,
+          "root_lp": 110551.76445396604,
+          "safe_root_lb": 110551.7644539652,
+          "obj": 111221.37392168447,
+          "bnd": 111221.37392168447,
+          "n_rci": 2,
+          "n_ext": 7,
+          "nodes": 1,
+          "runtime": 21.26872491836548
+        }
+      ],
+      "n_cliques": 203,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 111221.3739201088,
+      "pub_best_bnd": 110559.5942914868,
+      "pub_max_rt": 20400.06148123741,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.5950111973057965,
+      "instance_sha256": "8d8824ad467d043740c3cfbf9dc16b4c0542f90e4c5c35ffcc1e58bfb9862dbb",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 10,
+        "max_load": 8,
+        "cost_float": 111221.37392168485,
+        "cost_exact_float": 111221.37392168483,
+        "geom_crossings": 0,
+        "num_terminal_edges": 62
+      },
+      "phaseA_runtime": 53.540743827819824,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 53.540743827819824,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 36049,
+      "name": "Northwind",
+      "T": 72,
+      "R": 1,
+      "topology": "radial",
+      "cap": 9,
+      "min_f": 8,
+      "max_f": 9,
+      "cplex_obj": 36069.12240497766,
+      "cplex_bnd": 35811.54104306515,
+      "cplex_rt": 20400.018619775772,
+      "cplex_gap_pct": 0.7141326007892113,
+      "our_obj": 36371.05175790592,
+      "our_bnd": 35812.26675762595,
+      "our_gap_pct": 1.5363454540698367,
+      "closed": false,
+      "total_runtime": 120.03494095802307,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            8,
+            8
+          ],
+          "root_lp0": 35713.754724572274,
+          "root_lp": 35713.754724572274,
+          "safe_root_lb": 35713.75472457224,
+          "obj": 36371.051757905945,
+          "bnd": 35812.26675762595,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 721,
+          "runtime": 60.05219507217407
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 35819.50180236386,
+          "root_lp": 35819.50180236386,
+          "safe_root_lb": 35819.50180236383,
+          "obj": 36381.166031395245,
+          "bnd": 35922.549669629945,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 877,
+          "runtime": 59.90667009353638
+        }
+      ],
+      "n_cliques": 251,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 36069.12240497766,
+      "pub_best_bnd": 35811.54104306515,
+      "pub_max_rt": 20400.018619775772,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.7141326007892113,
+      "instance_sha256": "8a5f8dc6280276e3ef76962206ddbb093ac8997ac5eab41c4041a76ac62aac94",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 8,
+        "max_load": 9,
+        "cost_float": 36371.05175790592,
+        "cost_exact_float": 36371.051757905916,
+        "geom_crossings": 0,
+        "num_terminal_edges": 64
+      },
+      "phaseA_runtime": 120.03494095802307,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.03494095802307,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 40664,
+      "name": "Laoting Bodhi Island",
+      "T": 75,
+      "R": 1,
+      "topology": "radial",
+      "cap": 10,
+      "min_f": 8,
+      "max_f": 9,
+      "cplex_obj": 75093.27957344375,
+      "cplex_bnd": 74673.7488903782,
+      "cplex_rt": 20400.021952867508,
+      "cplex_gap_pct": 0.5586793990735632,
+      "our_obj": 76232.13489645542,
+      "our_bnd": 73956.78602177446,
+      "our_gap_pct": 2.9847634173849658,
+      "closed": false,
+      "total_runtime": 120.13851308822632,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            8,
+            8
+          ],
+          "root_lp0": 74152.9439398039,
+          "root_lp": 74152.9439398039,
+          "safe_root_lb": 74152.94393980382,
+          "obj": 76232.13489645526,
+          "bnd": 74393.80259270154,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 320,
+          "runtime": 60.14395499229431
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 73765.25220109118,
+          "root_lp": 73765.25220109118,
+          "safe_root_lb": 73765.25220109097,
+          "obj": 79580.14816212992,
+          "bnd": 73956.78602177446,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 108,
+          "runtime": 59.88904809951782
+        }
+      ],
+      "n_cliques": 280,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 75093.27957344375,
+      "pub_best_bnd": 74673.7488903782,
+      "pub_max_rt": 20400.021952867508,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.5586793990735632,
+      "instance_sha256": "0e87d6072ba452abd5358ffa788df81e378a29a307b758fbc780c3e5539f5256",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 8,
+        "max_load": 10,
+        "cost_float": 76232.13489645542,
+        "cost_exact_float": 76232.13489645538,
+        "geom_crossings": 0,
+        "num_terminal_edges": 67
+      },
+      "phaseA_runtime": 120.13851308822632,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.13851308822632,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 22163,
+      "name": "Amrumbank West",
+      "T": 80,
+      "R": 1,
+      "topology": "branched",
+      "cap": 9,
+      "min_f": 9,
+      "max_f": 10,
+      "cplex_obj": 59838.66094281273,
+      "cplex_bnd": 58328.024289651985,
+      "cplex_rt": 21770.243146896362,
+      "cplex_gap_pct": 2.524516139497914,
+      "our_obj": 63060.447537677595,
+      "our_bnd": 58982.77324387862,
+      "our_gap_pct": 6.466294568180208,
+      "closed": false,
+      "total_runtime": 120.0729341506958,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 58402.2247600224,
+          "root_lp": 58696.62863569675,
+          "safe_root_lb": 58696.628635668305,
+          "obj": 63060.447537677705,
+          "bnd": 59001.17924887146,
+          "n_rci": 2,
+          "n_ext": 21,
+          "nodes": 550,
+          "runtime": 60.057663917541504
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 58630.96598948051,
+          "root_lp": 58630.96598948051,
+          "safe_root_lb": 58630.96598948042,
+          "obj": 71876.07463305574,
+          "bnd": 58982.77324387862,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 233,
+          "runtime": 59.962597131729126
+        }
+      ],
+      "n_cliques": 277,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 59838.66094281273,
+      "pub_best_bnd": 58328.024289651985,
+      "pub_max_rt": 21770.243146896362,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 2.524516139497914,
+      "instance_sha256": "b1703281380bf840546729d48be3b171cbf0a34cf8fc6e01a1807a8adc894b4f",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 9,
+        "max_load": 9,
+        "cost_float": 63060.447537677595,
+        "cost_exact_float": 63060.447537677624,
+        "geom_crossings": 0,
+        "num_terminal_edges": 71
+      },
+      "phaseA_runtime": 120.0729341506958,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.0729341506958,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 22166,
+      "name": "Amrumbank West",
+      "T": 80,
+      "R": 1,
+      "topology": "branched",
+      "cap": 11,
+      "min_f": 8,
+      "max_f": 9,
+      "cplex_obj": 56855.12772825106,
+      "cplex_bnd": 55714.36917785838,
+      "cplex_rt": 21805.322543144226,
+      "cplex_gap_pct": 2.0064303713204694,
+      "our_obj": 59471.008393115866,
+      "our_bnd": 55913.8118549305,
+      "our_gap_pct": 5.9813960353111035,
+      "closed": false,
+      "total_runtime": 120.18669986724854,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            8,
+            8
+          ],
+          "root_lp0": 55509.25499650307,
+          "root_lp": 55713.1055490716,
+          "safe_root_lb": 55713.105549071275,
+          "obj": 59858.77168573095,
+          "bnd": 55913.8118549305,
+          "n_rci": 2,
+          "n_ext": 32,
+          "nodes": 1,
+          "runtime": 60.04131722450256
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 55814.7047371057,
+          "root_lp": 55834.206751086225,
+          "safe_root_lb": 55834.20675108438,
+          "obj": 59471.008393115866,
+          "bnd": 56145.49723423866,
+          "n_rci": 1,
+          "n_ext": 24,
+          "nodes": 7,
+          "runtime": 60.047205209732056
+        }
+      ],
+      "n_cliques": 277,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 56855.12772825106,
+      "pub_best_bnd": 55916.46015740758,
+      "pub_max_rt": 21805.322543144226,
+      "pub_solvers": "MILP.pyomo.cplex,MILP.pyomo.gurobi",
+      "pub_gap_pct": 1.6509813773174553,
+      "instance_sha256": "ef7f14ca01da5910a9c01f2825f7abe15d816cd2469b17cf902f086b44c2d7b6",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 9,
+        "max_load": 11,
+        "cost_float": 59471.008393115866,
+        "cost_exact_float": 59471.008393115866,
+        "geom_crossings": 0,
+        "num_terminal_edges": 71
+      },
+      "phaseA_runtime": 120.18669986724854,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.18669986724854,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 35263,
+      "name": "Amrumbank West",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 14,
+      "max_f": 15,
+      "cplex_obj": 70415.58174554711,
+      "cplex_bnd": 69182.47683571231,
+      "cplex_rt": 20400.016515493393,
+      "cplex_gap_pct": 1.7511818822866991,
+      "our_obj": 70371.54895931766,
+      "our_bnd": 70371.54895931772,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 53.96670985221863,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            14,
+            14
+          ],
+          "root_lp0": 69802.36042213443,
+          "root_lp": 69858.80932253994,
+          "safe_root_lb": 69858.80932253985,
+          "obj": 70371.54895931772,
+          "bnd": 70371.54895931772,
+          "n_rci": 1,
+          "n_ext": 3,
+          "nodes": 2066,
+          "runtime": 34.46135401725769
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            15,
+            15
+          ],
+          "root_lp0": 70129.05021831229,
+          "root_lp": 70141.67023609734,
+          "safe_root_lb": 70141.6702360973,
+          "obj": 70557.94723018793,
+          "bnd": 70557.94723018793,
+          "n_rci": 1,
+          "n_ext": 1,
+          "nodes": 3,
+          "runtime": 19.46584701538086
+        }
+      ],
+      "n_cliques": 277,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 70415.58174554711,
+      "pub_best_bnd": 69182.47683571231,
+      "pub_max_rt": 20400.016515493393,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.7511818822866991,
+      "instance_sha256": "5b3fbfc5e1304a485ebe519fdf06ab62e384bd6702416c4d60a5326b998a138d",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 14,
+        "max_load": 6,
+        "cost_float": 70371.54895931766,
+        "cost_exact_float": 70371.54895931769,
+        "geom_crossings": 0,
+        "num_terminal_edges": 66
+      },
+      "phaseA_runtime": 53.96670985221863,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 53.96670985221863,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 34505,
+      "name": "Amrumbank West",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 7,
+      "min_f": 12,
+      "max_f": 13,
+      "cplex_obj": 65663.74556660058,
+      "cplex_bnd": 64636.113203701796,
+      "cplex_rt": 20400.018127441406,
+      "cplex_gap_pct": 1.5649919967731578,
+      "our_obj": 65663.74556660569,
+      "our_bnd": 65663.7455666057,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 54.45697569847107,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            12,
+            12
+          ],
+          "root_lp0": 65173.588115221755,
+          "root_lp": 65208.044566617966,
+          "safe_root_lb": 65208.04456661784,
+          "obj": 65663.7455666057,
+          "bnd": 65663.7455666057,
+          "n_rci": 1,
+          "n_ext": 3,
+          "nodes": 293,
+          "runtime": 36.37296414375305
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 65447.282661243655,
+          "root_lp": 65447.282661243655,
+          "safe_root_lb": 65447.28266124361,
+          "obj": 65812.32583581093,
+          "bnd": 65812.32583581093,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 18.040529012680054
+        }
+      ],
+      "n_cliques": 277,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 65663.74556660058,
+      "pub_best_bnd": 64636.113203701796,
+      "pub_max_rt": 20400.018127441406,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.5649919967731578,
+      "instance_sha256": "934240d00160ccb68ea8595479b3300a3cfa175e6c0f6aeaf0ee5f7d5f8f89cd",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 12,
+        "max_load": 7,
+        "cost_float": 65663.74556660569,
+        "cost_exact_float": 65663.7455666057,
+        "geom_crossings": 0,
+        "num_terminal_edges": 68
+      },
+      "phaseA_runtime": 54.45697569847107,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 54.45697569847107,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 35348,
+      "name": "Amrumbank West",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 8,
+      "min_f": 10,
+      "max_f": 11,
+      "cplex_obj": 62239.34228741461,
+      "cplex_bnd": 61299.784483369236,
+      "cplex_rt": 20400.020193576813,
+      "cplex_gap_pct": 1.5095882596358414,
+      "our_obj": 62239.34228742037,
+      "our_bnd": 62239.34228741948,
+      "our_gap_pct": 1.4262149892766308e-12,
+      "closed": true,
+      "total_runtime": 69.72775197029114,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 61717.08114042803,
+          "root_lp": 61717.08114042803,
+          "safe_root_lb": 61717.08114042794,
+          "obj": 62239.34228741948,
+          "bnd": 62239.34228741948,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 93,
+          "runtime": 36.871660232543945
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            11,
+            11
+          ],
+          "root_lp0": 61833.111209148476,
+          "root_lp": 61833.111209148476,
+          "safe_root_lb": 61833.11120914841,
+          "obj": 62260.82047854946,
+          "bnd": 62260.82047854946,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 32.80441689491272
+        }
+      ],
+      "n_cliques": 277,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 62239.34228741461,
+      "pub_best_bnd": 61299.784483369236,
+      "pub_max_rt": 20400.020193576813,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.5095882596358414,
+      "instance_sha256": "1f84ea1bbeb4d1dbc7fc267b99fd43a10400a9d09f81fe547fa565e6cd992165",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 10,
+        "max_load": 8,
+        "cost_float": 62239.34228742037,
+        "cost_exact_float": 62239.342287420375,
+        "geom_crossings": 0,
+        "num_terminal_edges": 70
+      },
+      "phaseA_runtime": 69.72775197029114,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 69.72775197029114,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 34990,
+      "name": "Amrumbank West",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 9,
+      "min_f": 9,
+      "max_f": 10,
+      "cplex_obj": 60084.06021512274,
+      "cplex_bnd": 58895.71236917809,
+      "cplex_rt": 20400.01753282547,
+      "cplex_gap_pct": 1.9778088259846944,
+      "our_obj": 60196.041166226096,
+      "our_bnd": 59396.4206266996,
+      "our_gap_pct": 1.328360676275067,
+      "closed": false,
+      "total_runtime": 120.08326196670532,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 59301.35520526389,
+          "root_lp": 59301.35520526389,
+          "safe_root_lb": 59301.355205263855,
+          "obj": 60196.04116622611,
+          "bnd": 59396.4206266996,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 974,
+          "runtime": 60.0675847530365
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 59455.96003717215,
+          "root_lp": 59455.96003717215,
+          "safe_root_lb": 59455.96003717205,
+          "obj": 61098.92152419398,
+          "bnd": 59564.65018259577,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 430,
+          "runtime": 59.96632719039917
+        }
+      ],
+      "n_cliques": 277,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 60084.06021512274,
+      "pub_best_bnd": 58895.71236917809,
+      "pub_max_rt": 20400.01753282547,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.9778088259846944,
+      "instance_sha256": "086e942521fbca41f8e8cf43e841f2e5a78aa2c62c48bec53168cc49f9ade7bd",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 9,
+        "max_load": 9,
+        "cost_float": 60196.041166226096,
+        "cost_exact_float": 60196.04116622611,
+        "geom_crossings": 0,
+        "num_terminal_edges": 71
+      },
+      "phaseA_runtime": 120.08326196670532,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.08326196670532,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 40439,
+      "name": "Amrumbank West",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 10,
+      "min_f": 8,
+      "max_f": 9,
+      "cplex_obj": 58130.50145317433,
+      "cplex_bnd": 57073.84419372201,
+      "cplex_rt": 20400.0227227211,
+      "cplex_gap_pct": 1.8177329165197078,
+      "our_obj": 58557.13655796554,
+      "our_bnd": 57688.19287355506,
+      "our_gap_pct": 1.4839244804095117,
+      "closed": false,
+      "total_runtime": 120.11255192756653,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            8,
+            8
+          ],
+          "root_lp0": 57600.51727497666,
+          "root_lp": 57600.51727497666,
+          "safe_root_lb": 57600.517274976584,
+          "obj": 58862.612446072395,
+          "bnd": 57688.19287355506,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 424,
+          "runtime": 60.020339012145996
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 57753.81110448838,
+          "root_lp": 57753.81110448838,
+          "safe_root_lb": 57753.8111044883,
+          "obj": 58557.1365579655,
+          "bnd": 57927.59979960199,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 947,
+          "runtime": 59.99970889091492
+        }
+      ],
+      "n_cliques": 277,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 58130.50145317433,
+      "pub_best_bnd": 57073.84419372201,
+      "pub_max_rt": 20400.0227227211,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.8177329165197078,
+      "instance_sha256": "b2b523f670f89ea775a35b893686fc37c1cc73f157bbeb2b89e1ed9e8cbd565d",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 9,
+        "max_load": 10,
+        "cost_float": 58557.13655796554,
+        "cost_exact_float": 58557.13655796555,
+        "geom_crossings": 0,
+        "num_terminal_edges": 71
+      },
+      "phaseA_runtime": 120.11255192756653,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.11255192756653,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 35056,
+      "name": "Baltic 2",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 14,
+      "max_f": 15,
+      "cplex_obj": 65926.97579615867,
+      "cplex_bnd": 65426.74812742707,
+      "cplex_rt": 20400.02221441269,
+      "cplex_gap_pct": 0.7587602232480241,
+      "our_obj": 65926.97579615866,
+      "our_bnd": 65926.97579615856,
+      "our_gap_pct": 1.545094483228263e-13,
+      "closed": true,
+      "total_runtime": 25.589856147766113,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            14,
+            14
+          ],
+          "root_lp0": 65475.19926755,
+          "root_lp": 65584.79737227611,
+          "safe_root_lb": 65584.79737227551,
+          "obj": 65926.97579615857,
+          "bnd": 65926.97579615856,
+          "n_rci": 4,
+          "n_ext": 10,
+          "nodes": 0,
+          "runtime": 13.024119853973389
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            15,
+            15
+          ],
+          "root_lp0": 65695.53065461459,
+          "root_lp": 65695.53065461459,
+          "safe_root_lb": 65695.53065461456,
+          "obj": 66081.66947587398,
+          "bnd": 66081.66947587398,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 3,
+          "runtime": 12.517756938934326
+        }
+      ],
+      "n_cliques": 290,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 65926.97579615867,
+      "pub_best_bnd": 65426.74812742707,
+      "pub_max_rt": 20400.02221441269,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.7587602232480241,
+      "instance_sha256": "b9b0f301e4e82e153360f8eab4ae50d8cf98e439a17392f616abaa39b92249bc",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 14,
+        "max_load": 6,
+        "cost_float": 65926.97579615866,
+        "cost_exact_float": 65926.97579615869,
+        "geom_crossings": 0,
+        "num_terminal_edges": 66
+      },
+      "phaseA_runtime": 25.589856147766113,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 25.589856147766113,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 35900,
+      "name": "Baltic 2",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 8,
+      "min_f": 10,
+      "max_f": 11,
+      "our_obj": 59411.237602533176,
+      "our_bnd": 59411.237602533176,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 111.2735767364502,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 58928.02284697917,
+          "root_lp": 58928.02284697917,
+          "safe_root_lb": 58928.02284697898,
+          "obj": 59411.237602533176,
+          "bnd": 59411.237602533176,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1462,
+          "runtime": 76.46158695220947
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            11,
+            11
+          ],
+          "root_lp0": 59078.503050289946,
+          "root_lp": 59078.503050289946,
+          "safe_root_lb": 59078.50305028991,
+          "obj": 59521.708477021915,
+          "bnd": 59521.708477021915,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 674,
+          "runtime": 34.732754945755005
+        }
+      ],
+      "n_cliques": 290,
+      "tier": "PhaseB_Polish",
+      "pub_best_obj": 59411.237602533205,
+      "pub_best_bnd": 59040.49802354025,
+      "pub_max_rt": 20400.03294467926,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.6240226495082305,
+      "instance_sha256": "70708be1ce008d4da44db326933d1cded97275a9675613a3df87344088b809dd",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 10,
+        "max_load": 8,
+        "cost_float": 59411.237602533176,
+        "cost_exact_float": 59411.237602533205,
+        "geom_crossings": 0,
+        "num_terminal_edges": 70
+      },
+      "phaseA_runtime": 93.87879204750061,
+      "phaseB_runtime": 111.2735767364502,
+      "cumulative_runtime": 205.1523687839508,
+      "rerun_in_phaseB": true,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 22194,
+      "name": "Meerwind",
+      "T": 80,
+      "R": 1,
+      "topology": "branched",
+      "cap": 9,
+      "min_f": 9,
+      "max_f": 10,
+      "cplex_obj": 62580.48506101553,
+      "cplex_bnd": 62148.19209382398,
+      "cplex_rt": 21792.190186977386,
+      "cplex_gap_pct": 0.6907791890236593,
+      "our_obj": 64402.37698427524,
+      "our_bnd": 61572.25265534475,
+      "our_gap_pct": 4.394440797769777,
+      "closed": false,
+      "total_runtime": 120.11693716049194,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 61212.38523393122,
+          "root_lp": 61239.45485809846,
+          "safe_root_lb": 61239.4548580973,
+          "obj": 64402.37698427524,
+          "bnd": 61572.25265534475,
+          "n_rci": 1,
+          "n_ext": 10,
+          "nodes": 633,
+          "runtime": 60.22260808944702
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 61525.279945175535,
+          "root_lp": 61546.80530818856,
+          "safe_root_lb": 61546.805308187766,
+          "obj": 68148.13916690656,
+          "bnd": 61870.196928564364,
+          "n_rci": 1,
+          "n_ext": 10,
+          "nodes": 899,
+          "runtime": 59.8362181186676
+        }
+      ],
+      "n_cliques": 247,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 62580.48506101553,
+      "pub_best_bnd": 62148.19209382398,
+      "pub_max_rt": 21792.190186977386,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.6907791890236593,
+      "instance_sha256": "67fb41e8670bc48ab1d78927fdd66b2a7539e83a8cd8778e256367e2181b7d90",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 9,
+        "max_load": 9,
+        "cost_float": 64402.37698427524,
+        "cost_exact_float": 64402.37698427524,
+        "geom_crossings": 0,
+        "num_terminal_edges": 71
+      },
+      "phaseA_runtime": 120.11693716049194,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.11693716049194,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 33131,
+      "name": "Meerwind",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 14,
+      "max_f": 15,
+      "cplex_obj": 75111.2365973461,
+      "cplex_bnd": 74588.2641936578,
+      "cplex_rt": 20400.020038604736,
+      "cplex_gap_pct": 0.6962638712658024,
+      "our_obj": 75111.23659734875,
+      "our_bnd": 75111.23659734876,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 38.74380970001221,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            14,
+            14
+          ],
+          "root_lp0": 74333.91024985354,
+          "root_lp": 74333.91024985354,
+          "safe_root_lb": 74333.91024985349,
+          "obj": 75111.23659734875,
+          "bnd": 75111.23659734876,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 20.944875955581665
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            15,
+            15
+          ],
+          "root_lp0": 74611.80475159631,
+          "root_lp": 74611.80475159631,
+          "safe_root_lb": 74611.80475159628,
+          "obj": 75439.09760413355,
+          "bnd": 75439.09760413355,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 17.739004850387573
+        }
+      ],
+      "n_cliques": 247,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 75111.2365973461,
+      "pub_best_bnd": 74588.2641936578,
+      "pub_max_rt": 20400.020038604736,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.6962638712658024,
+      "instance_sha256": "a20e000849dc224ef9000914f5a20acfe38583cb9a52aebcbe98438a34c1799b",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 14,
+        "max_load": 6,
+        "cost_float": 75111.23659734875,
+        "cost_exact_float": 75111.23659734875,
+        "geom_crossings": 0,
+        "num_terminal_edges": 66
+      },
+      "phaseA_runtime": 38.74380970001221,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 38.74380970001221,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 33251,
+      "name": "Meerwind",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 7,
+      "min_f": 12,
+      "max_f": 13,
+      "cplex_obj": 69695.80381094299,
+      "cplex_bnd": 68972.03574752364,
+      "cplex_rt": 20400.02028822899,
+      "cplex_gap_pct": 1.0384672015300203,
+      "our_obj": 69695.80381093654,
+      "our_bnd": 69695.80381093296,
+      "our_gap_pct": 5.1362793029678986e-12,
+      "closed": true,
+      "total_runtime": 77.09175705909729,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            12,
+            12
+          ],
+          "root_lp0": 69002.9782837883,
+          "root_lp": 69002.9782837883,
+          "safe_root_lb": 69002.97828378825,
+          "obj": 69695.80381093296,
+          "bnd": 69695.80381093296,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 35.24676489830017
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 69121.06003848909,
+          "root_lp": 69121.06003848909,
+          "safe_root_lb": 69121.06003848904,
+          "obj": 69936.50508966584,
+          "bnd": 69936.50508966584,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 852,
+          "runtime": 41.791743993759155
+        }
+      ],
+      "n_cliques": 247,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 69695.80381094299,
+      "pub_best_bnd": 68972.03574752364,
+      "pub_max_rt": 20400.02028822899,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.0384672015300203,
+      "instance_sha256": "a9e5ec5bbb8cdf9c48855275e4207467a89ccf49c7ea51bd12594bcab17b39a2",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 12,
+        "max_load": 7,
+        "cost_float": 69695.80381093654,
+        "cost_exact_float": 69695.80381093656,
+        "geom_crossings": 0,
+        "num_terminal_edges": 68
+      },
+      "phaseA_runtime": 77.09175705909729,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 77.09175705909729,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 33736,
+      "name": "Meerwind",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 8,
+      "min_f": 10,
+      "max_f": 11,
+      "cplex_obj": 65775.48516392997,
+      "cplex_bnd": 64437.34762147869,
+      "cplex_rt": 20400.016516447067,
+      "cplex_gap_pct": 2.0344016302065833,
+      "our_obj": 66128.51879375351,
+      "our_bnd": 65258.447356007135,
+      "our_gap_pct": 1.3157279999874434,
+      "closed": false,
+      "total_runtime": 120.06828474998474,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 64887.649659058974,
+          "root_lp": 64887.649659058974,
+          "safe_root_lb": 64887.649659058916,
+          "obj": 66847.7146597201,
+          "bnd": 65258.447356007135,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 817,
+          "runtime": 60.02146911621094
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            11,
+            11
+          ],
+          "root_lp0": 65207.15465520671,
+          "root_lp": 65207.15465520671,
+          "safe_root_lb": 65207.154655206665,
+          "obj": 66128.51879375352,
+          "bnd": 65975.47281170891,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1466,
+          "runtime": 59.9491548538208
+        }
+      ],
+      "n_cliques": 247,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 65775.48516392997,
+      "pub_best_bnd": 64437.34762147869,
+      "pub_max_rt": 20400.016516447067,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 2.0344016302065833,
+      "instance_sha256": "59e3bd4b4f0432c9d1646bf4e1450436e038a10b97274f9bb28f7948356dc116",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 11,
+        "max_load": 8,
+        "cost_float": 66128.51879375351,
+        "cost_exact_float": 66128.51879375352,
+        "geom_crossings": 0,
+        "num_terminal_edges": 69
+      },
+      "phaseA_runtime": 120.06828474998474,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.06828474998474,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 36971,
+      "name": "Meerwind",
+      "T": 80,
+      "R": 1,
+      "topology": "radial",
+      "cap": 9,
+      "min_f": 9,
+      "max_f": 10,
+      "cplex_obj": 63213.122599596034,
+      "cplex_bnd": 61874.75869304703,
+      "cplex_rt": 20400.018057107925,
+      "cplex_gap_pct": 2.1172247968613385,
+      "our_obj": 63115.4690322914,
+      "our_bnd": 62296.11065066691,
+      "our_gap_pct": 1.2981894837940444,
+      "closed": false,
+      "total_runtime": 116.28341317176819,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 62063.58966289289,
+          "root_lp": 62063.58966289289,
+          "safe_root_lb": 62063.58966289283,
+          "obj": 64588.51215904004,
+          "bnd": 62296.11065066691,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 601,
+          "runtime": 60.09568500518799
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 62436.31856194384,
+          "root_lp": 62436.31856194384,
+          "safe_root_lb": 62436.318561943786,
+          "obj": 63115.46903229138,
+          "bnd": 63115.46903229138,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 825,
+          "runtime": 56.088565826416016
+        }
+      ],
+      "n_cliques": 247,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 63213.122599596034,
+      "pub_best_bnd": 61874.75869304703,
+      "pub_max_rt": 20400.018057107925,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 2.1172247968613385,
+      "instance_sha256": "a5e002bce6ddb14e1083deede30a87bd547e11ccba4e4e24c7cd44cb0e5ce21c",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 10,
+        "max_load": 9,
+        "cost_float": 63115.4690322914,
+        "cost_exact_float": 63115.4690322914,
+        "geom_crossings": 0,
+        "num_terminal_edges": 70
+      },
+      "phaseA_runtime": 116.28341317176819,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 116.28341317176819,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 36658,
+      "name": "Sheringham Shoal.1_OSS",
+      "T": 88,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 15,
+      "max_f": 16,
+      "our_obj": 72142.86946417215,
+      "our_bnd": 72142.86946417222,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 51.225330114364624,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            15,
+            15
+          ],
+          "root_lp0": 71768.15993154026,
+          "root_lp": 71822.15111973202,
+          "safe_root_lb": 71822.15111972901,
+          "obj": 72142.86946417222,
+          "bnd": 72142.86946417222,
+          "n_rci": 2,
+          "n_ext": 2,
+          "nodes": 3,
+          "runtime": 20.967111825942993
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            16,
+            16
+          ],
+          "root_lp0": 71957.396246282,
+          "root_lp": 72024.11187741738,
+          "safe_root_lb": 72024.11187741732,
+          "obj": 72452.08262697814,
+          "bnd": 72452.08262697814,
+          "n_rci": 2,
+          "n_ext": 4,
+          "nodes": 643,
+          "runtime": 30.2119197845459
+        }
+      ],
+      "n_cliques": 325,
+      "tier": "PhaseB_Polish",
+      "pub_best_obj": 72143.98708119802,
+      "pub_best_bnd": 70602.32841900126,
+      "pub_max_rt": 20400.016849279404,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 2.136919131544008,
+      "instance_sha256": "9d01285307487f3834590e9c27cefc2f0b0ee88df8ceb2f8f664dd6345060b33",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 15,
+        "max_load": 6,
+        "cost_float": 72142.86946417215,
+        "cost_exact_float": 72142.86946417217,
+        "geom_crossings": 0,
+        "num_terminal_edges": 73
+      },
+      "phaseA_runtime": 0.0,
+      "phaseB_runtime": 51.225330114364624,
+      "cumulative_runtime": 51.225330114364624,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 33624,
+      "name": "Sheringham Shoal.1_OSS",
+      "T": 88,
+      "R": 1,
+      "topology": "radial",
+      "cap": 7,
+      "min_f": 13,
+      "max_f": 14,
+      "our_obj": 68367.7098792921,
+      "our_bnd": 68367.70987929209,
+      "our_gap_pct": 2.128477793692265e-14,
+      "closed": true,
+      "total_runtime": 174.87287020683289,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 67868.1936111376,
+          "root_lp": 67935.66117366601,
+          "safe_root_lb": 67935.66117366597,
+          "obj": 68367.70987929209,
+          "bnd": 68367.70987929209,
+          "n_rci": 2,
+          "n_ext": 5,
+          "nodes": 2445,
+          "runtime": 99.5167019367218
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            14,
+            14
+          ],
+          "root_lp0": 68031.39472185468,
+          "root_lp": 68031.39472185468,
+          "safe_root_lb": 68031.39472185465,
+          "obj": 68662.17552090864,
+          "bnd": 68662.17552090864,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1685,
+          "runtime": 75.30808615684509
+        }
+      ],
+      "n_cliques": 325,
+      "tier": "PhaseB_Polish",
+      "pub_best_obj": 68367.70987929212,
+      "pub_best_bnd": 67039.00518810315,
+      "pub_max_rt": 20400.018133163452,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.9434681862751906,
+      "instance_sha256": "0421627aae981ac5106448049d1252006f6d4f52a5d3042e7373fcbbb2d9894b",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 13,
+        "max_load": 7,
+        "cost_float": 68367.7098792921,
+        "cost_exact_float": 68367.70987929212,
+        "geom_crossings": 0,
+        "num_terminal_edges": 75
+      },
+      "phaseA_runtime": 0.0,
+      "phaseB_runtime": 174.87287020683289,
+      "cumulative_runtime": 174.87287020683289,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45866,
+      "name": "Race Bank.1_OSS",
+      "T": 91,
+      "R": 1,
+      "topology": "radial",
+      "cap": 5,
+      "min_f": 19,
+      "max_f": 20,
+      "cplex_obj": 112285.00850200992,
+      "cplex_bnd": 111089.13692975022,
+      "cplex_rt": 20400.0171854496,
+      "cplex_gap_pct": 1.0650322676319615,
+      "our_obj": 112285.00850200992,
+      "our_bnd": 112285.00850200799,
+      "our_gap_pct": 1.7236537193993684e-12,
+      "closed": true,
+      "total_runtime": 30.1800320148468,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            19,
+            19
+          ],
+          "root_lp0": 111644.6727586203,
+          "root_lp": 111668.24460921601,
+          "safe_root_lb": 111668.24460921585,
+          "obj": 112285.00850200799,
+          "bnd": 112285.00850200799,
+          "n_rci": 2,
+          "n_ext": 2,
+          "nodes": 248,
+          "runtime": 18.69191598892212
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            20,
+            20
+          ],
+          "root_lp0": 111886.8247538379,
+          "root_lp": 111915.17580191045,
+          "safe_root_lb": 111915.17580191036,
+          "obj": 112408.96395632878,
+          "bnd": 112408.96395632878,
+          "n_rci": 1,
+          "n_ext": 2,
+          "nodes": 1,
+          "runtime": 11.435928106307983
+        }
+      ],
+      "n_cliques": 332,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 112285.00850200992,
+      "pub_best_bnd": 111089.13692975022,
+      "pub_max_rt": 20400.0171854496,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.0650322676319615,
+      "instance_sha256": "168cbb0946a1c3c1aebde4cc26a77d734ca5c2efd6da34834ae2bba8e49375e3",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 19,
+        "max_load": 5,
+        "cost_float": 112285.00850200992,
+        "cost_exact_float": 112285.00850200994,
+        "geom_crossings": 0,
+        "num_terminal_edges": 72
+      },
+      "phaseA_runtime": 30.1800320148468,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 30.1800320148468,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45840,
+      "name": "Race Bank.1_OSS",
+      "T": 91,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 16,
+      "max_f": 17,
+      "cplex_obj": 101783.32918490974,
+      "cplex_bnd": 100368.03224397413,
+      "cplex_rt": 20400.01688170433,
+      "cplex_gap_pct": 1.3904997530238434,
+      "our_obj": 101666.04282198222,
+      "our_bnd": 101666.04282198154,
+      "our_gap_pct": 6.72732012330631e-13,
+      "closed": true,
+      "total_runtime": 18.574697971343994,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            16,
+            16
+          ],
+          "root_lp0": 101245.9660177225,
+          "root_lp": 101245.9660177225,
+          "safe_root_lb": 101245.96601772246,
+          "obj": 101666.04282198155,
+          "bnd": 101666.04282198154,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 9.028101205825806
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            17,
+            17
+          ],
+          "root_lp0": 101456.15051278891,
+          "root_lp": 101456.15051278891,
+          "safe_root_lb": 101456.15051278885,
+          "obj": 101763.46599386765,
+          "bnd": 101763.46599386765,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 9.49690318107605
+        }
+      ],
+      "n_cliques": 332,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 101783.32918490974,
+      "pub_best_bnd": 100368.03224397413,
+      "pub_max_rt": 20400.01688170433,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.3904997530238434,
+      "instance_sha256": "26a347176ae6a0d4ad76006f3625869136ff9637e19238db7023dd3a16145753",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 16,
+        "max_load": 6,
+        "cost_float": 101666.04282198222,
+        "cost_exact_float": 101666.04282198228,
+        "geom_crossings": 0,
+        "num_terminal_edges": 75
+      },
+      "phaseA_runtime": 18.574697971343994,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 18.574697971343994,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45816,
+      "name": "Race Bank.1_OSS",
+      "T": 91,
+      "R": 1,
+      "topology": "radial",
+      "cap": 7,
+      "min_f": 13,
+      "max_f": 14,
+      "our_obj": 94629.76532312125,
+      "our_bnd": 94328.10911709678,
+      "our_gap_pct": 0.31877518135486343,
+      "closed": false,
+      "total_runtime": 240.00882005691528,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 93866.40819590523,
+          "root_lp": 93866.40819590523,
+          "safe_root_lb": 93866.40819590513,
+          "obj": 94629.76532312129,
+          "bnd": 94381.83448282926,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 6610,
+          "runtime": 203.98364901542664
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            14,
+            14
+          ],
+          "root_lp0": 93928.30059067998,
+          "root_lp": 93997.60531077783,
+          "safe_root_lb": 93997.60531077751,
+          "obj": 94852.2770303203,
+          "bnd": 94328.10911709678,
+          "n_rci": 2,
+          "n_ext": 10,
+          "nodes": 1,
+          "runtime": 35.97549510002136
+        }
+      ],
+      "n_cliques": 332,
+      "tier": "PhaseB_Polish",
+      "pub_best_obj": 94629.76532312112,
+      "pub_best_bnd": 93242.6901423741,
+      "pub_max_rt": 20400.018583774567,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.4657916312174506,
+      "instance_sha256": "bff2525ca0c77fceec0d52ee9afae93e29c8ef5284b76ad70719595cfd71abe2",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 13,
+        "max_load": 7,
+        "cost_float": 94629.76532312125,
+        "cost_exact_float": 94629.76532312129,
+        "geom_crossings": 0,
+        "num_terminal_edges": 78
+      },
+      "phaseA_runtime": 114.95939016342163,
+      "phaseB_runtime": 240.00882005691528,
+      "cumulative_runtime": 354.9682102203369,
+      "rerun_in_phaseB": true,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45871,
+      "name": "Race Bank.1_OSS",
+      "T": 91,
+      "R": 1,
+      "topology": "radial",
+      "cap": 8,
+      "min_f": 12,
+      "max_f": 13,
+      "cplex_obj": 89676.52585579638,
+      "cplex_bnd": 89109.51528119536,
+      "cplex_rt": 20400.020941257477,
+      "cplex_gap_pct": 0.6322842786224792,
+      "our_obj": 90402.13763494784,
+      "our_bnd": 89118.87709231373,
+      "our_gap_pct": 1.4195024323606458,
+      "closed": false,
+      "total_runtime": 120.06575989723206,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            12,
+            12
+          ],
+          "root_lp0": 88962.37712241124,
+          "root_lp": 88962.37712241124,
+          "safe_root_lb": 88962.37712241116,
+          "obj": 90402.1376349476,
+          "bnd": 89118.87709231373,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 184,
+          "runtime": 60.06341814994812
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 88929.79403604343,
+          "root_lp": 88929.79403604343,
+          "safe_root_lb": 88929.79403604334,
+          "obj": 90961.93926792429,
+          "bnd": 89129.52269528956,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 649,
+          "runtime": 59.935429096221924
+        }
+      ],
+      "n_cliques": 332,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 89676.52585579638,
+      "pub_best_bnd": 89109.51528119536,
+      "pub_max_rt": 20400.020941257477,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.6322842786224792,
+      "instance_sha256": "38046b006213717728a18a76b04bc9e0b810cfc4a4bd80e4ecc9f28e4a11f063",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 12,
+        "max_load": 8,
+        "cost_float": 90402.13763494784,
+        "cost_exact_float": 90402.13763494787,
+        "geom_crossings": 0,
+        "num_terminal_edges": 79
+      },
+      "phaseA_runtime": 120.06575989723206,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.06575989723206,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 3057,
+      "name": "Dogger Bank A",
+      "T": 95,
+      "R": 1,
+      "topology": "branched",
+      "cap": 8,
+      "min_f": 12,
+      "max_f": null,
+      "cplex_obj": 240715.15990145394,
+      "cplex_bnd": 237370.16813258192,
+      "cplex_rt": 21813.686710357666,
+      "cplex_gap_pct": 1.389605777318478,
+      "our_obj": 248516.58968230447,
+      "our_bnd": 237523.71781183843,
+      "our_gap_pct": 4.423395590821109,
+      "closed": false,
+      "total_runtime": 120.07286095619202,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            12,
+            12
+          ],
+          "root_lp0": 236418.20388500087,
+          "root_lp": 236758.93554273527,
+          "safe_root_lb": 236758.93554273417,
+          "obj": null,
+          "bnd": 237523.71781183843,
+          "n_rci": 4,
+          "n_ext": 16,
+          "nodes": 1,
+          "runtime": 40.03493690490723
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 238041.59242642936,
+          "root_lp": 238041.59242642936,
+          "safe_root_lb": 238041.59242642886,
+          "obj": 248516.589682303,
+          "bnd": 239174.25651228716,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 343,
+          "runtime": 40.058289766311646
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            14,
+            null
+          ],
+          "root_lp0": 240296.1179892282,
+          "root_lp": 240499.9086003046,
+          "safe_root_lb": 240499.90860029904,
+          "obj": 298483.1628040343,
+          "bnd": 241597.40134475444,
+          "n_rci": 1,
+          "n_ext": 6,
+          "nodes": 472,
+          "runtime": 39.90206265449524
+        }
+      ],
+      "n_cliques": 260,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 240715.15990145394,
+      "pub_best_bnd": 237370.16813258192,
+      "pub_max_rt": 21813.686710357666,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.389605777318478,
+      "instance_sha256": "e77d6c80da455d8a547cc135352537f82c5194666cf973d9a77406c8fbdeaaee",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 13,
+        "max_load": 8,
+        "cost_float": 248516.58968230447,
+        "cost_exact_float": 248516.58968230456,
+        "geom_crossings": 0,
+        "num_terminal_edges": 82
+      },
+      "phaseA_runtime": 120.07286095619202,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.07286095619202,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 3062,
+      "name": "Dogger Bank A",
+      "T": 95,
+      "R": 1,
+      "topology": "branched",
+      "cap": 9,
+      "min_f": 11,
+      "max_f": null,
+      "cplex_obj": 228649.59305870114,
+      "cplex_bnd": 227088.15685814913,
+      "cplex_rt": 21857.304939985275,
+      "cplex_gap_pct": 0.6828948084552864,
+      "our_obj": 250356.19602443217,
+      "our_bnd": 225513.9006708284,
+      "our_gap_pct": 9.922780321833697,
+      "closed": false,
+      "total_runtime": 120.03915476799011,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            11,
+            11
+          ],
+          "root_lp0": 224636.17865216095,
+          "root_lp": 224855.82172112542,
+          "safe_root_lb": 224855.82172111687,
+          "obj": 250356.19602443223,
+          "bnd": 225513.9006708284,
+          "n_rci": 4,
+          "n_ext": 21,
+          "nodes": 1,
+          "runtime": 40.11114764213562
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            12,
+            12
+          ],
+          "root_lp0": 225791.762616245,
+          "root_lp": 226271.50447360045,
+          "safe_root_lb": 226271.50447359917,
+          "obj": null,
+          "bnd": 226857.1736933727,
+          "n_rci": 2,
+          "n_ext": 6,
+          "nodes": 1,
+          "runtime": 39.93866229057312
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            13,
+            null
+          ],
+          "root_lp0": 228174.17214467333,
+          "root_lp": 228735.4641854082,
+          "safe_root_lb": 228735.46418540206,
+          "obj": 888815.7389408196,
+          "bnd": 229577.08182599593,
+          "n_rci": 3,
+          "n_ext": 18,
+          "nodes": 1,
+          "runtime": 39.91067600250244
+        }
+      ],
+      "n_cliques": 260,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 228649.59305870114,
+      "pub_best_bnd": 227088.15685814913,
+      "pub_max_rt": 21857.304939985275,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.6828948084552864,
+      "instance_sha256": "ea03f9fde607ca948b10f9c91eb48931df1274d5a27d47f422f52fbd6910f8b4",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 11,
+        "max_load": 9,
+        "cost_float": 250356.19602443217,
+        "cost_exact_float": 250356.19602443234,
+        "geom_crossings": 0,
+        "num_terminal_edges": 84
+      },
+      "phaseA_runtime": 120.03915476799011,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.03915476799011,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 3067,
+      "name": "Dogger Bank A",
+      "T": 95,
+      "R": 1,
+      "topology": "branched",
+      "cap": 11,
+      "min_f": 9,
+      "max_f": null,
+      "cplex_obj": 212655.35787402967,
+      "cplex_bnd": 211389.55594898586,
+      "cplex_rt": 21856.27383875847,
+      "cplex_gap_pct": 0.5952363193188998,
+      "our_obj": 1049750.7411293958,
+      "our_bnd": 208700.78896817542,
+      "our_gap_pct": 80.1190148488354,
+      "closed": false,
+      "total_runtime": 120.07208561897278,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 208110.53801484275,
+          "root_lp": 208110.53801484275,
+          "safe_root_lb": 208110.53801484188,
+          "obj": null,
+          "bnd": 208700.78896817542,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 40.03888010978699
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 209407.5355117069,
+          "root_lp": 209595.34000352045,
+          "safe_root_lb": 209595.34000351772,
+          "obj": null,
+          "bnd": 210315.89295817364,
+          "n_rci": 0,
+          "n_ext": 21,
+          "nodes": 0,
+          "runtime": 40.01391005516052
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            11,
+            null
+          ],
+          "root_lp0": 211689.77210864762,
+          "root_lp": 211689.77210864762,
+          "safe_root_lb": 211689.77210864617,
+          "obj": 1049750.7411293958,
+          "bnd": 212350.41199789208,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 39.995030879974365
+        }
+      ],
+      "n_cliques": 260,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 212655.35787402967,
+      "pub_best_bnd": 211389.55594898586,
+      "pub_max_rt": 21856.27383875847,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.5952363193188998,
+      "instance_sha256": "f78355fd46d60c775a65fed7762441215dc833a9da9e75e880626348d16b3d23",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 91,
+        "max_load": 2,
+        "cost_float": 1049750.7411293958,
+        "cost_exact_float": 1049750.7411293958,
+        "geom_crossings": 0,
+        "num_terminal_edges": 4
+      },
+      "phaseA_runtime": 120.07208561897278,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.07208561897278,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45799,
+      "name": "Dogger Bank A",
+      "T": 95,
+      "R": 1,
+      "topology": "radial",
+      "cap": 8,
+      "min_f": 12,
+      "max_f": 13,
+      "cplex_obj": 242923.23714969322,
+      "cplex_bnd": 239373.51092279828,
+      "cplex_rt": 20400.02309179306,
+      "cplex_gap_pct": 1.461254291086012,
+      "our_obj": 242923.2371496931,
+      "our_bnd": 240406.7796758209,
+      "our_gap_pct": 1.0359064465790566,
+      "closed": false,
+      "total_runtime": 120.07439470291138,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            12,
+            12
+          ],
+          "root_lp0": 239804.80722699044,
+          "root_lp": 239804.80722699044,
+          "safe_root_lb": 239804.80722699026,
+          "obj": 242923.23714969325,
+          "bnd": 240406.7796758209,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1516,
+          "runtime": 60.0402889251709
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 241082.56154574626,
+          "root_lp": 241082.56154574626,
+          "safe_root_lb": 241082.5615457461,
+          "obj": 246391.2577124276,
+          "bnd": 241425.803284924,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 888,
+          "runtime": 59.967742919921875
+        }
+      ],
+      "n_cliques": 260,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 242923.23714969322,
+      "pub_best_bnd": 239373.51092279828,
+      "pub_max_rt": 20400.02309179306,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.461254291086012,
+      "instance_sha256": "8b49eb7f1a1d976a51e4a9027d4b17ddedd0b1044e07e46dfb0c76b521f38e57",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 12,
+        "max_load": 8,
+        "cost_float": 242923.2371496931,
+        "cost_exact_float": 242923.23714969322,
+        "geom_crossings": 0,
+        "num_terminal_edges": 83
+      },
+      "phaseA_runtime": 120.07439470291138,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.07439470291138,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45793,
+      "name": "Dogger Bank A",
+      "T": 95,
+      "R": 1,
+      "topology": "radial",
+      "cap": 9,
+      "min_f": 11,
+      "max_f": 12,
+      "our_obj": 229488.84468900948,
+      "our_bnd": 229488.8446890099,
+      "our_gap_pct": 0.0,
+      "closed": true,
+      "total_runtime": 117.00029802322388,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            11,
+            11
+          ],
+          "root_lp0": 227441.02724129215,
+          "root_lp": 227441.02724129215,
+          "safe_root_lb": 227441.02724129194,
+          "obj": 229488.8446890099,
+          "bnd": 229488.8446890099,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 265,
+          "runtime": 59.08039689064026
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            12,
+            12
+          ],
+          "root_lp0": 229255.86988882808,
+          "root_lp": 229255.86988882808,
+          "safe_root_lb": 229255.86988882787,
+          "obj": 231139.24832502552,
+          "bnd": 231139.24832502552,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 161,
+          "runtime": 57.86078691482544
+        }
+      ],
+      "n_cliques": 260,
+      "tier": "PhaseB_Polish",
+      "pub_best_obj": 229488.84468900962,
+      "pub_best_bnd": 226991.5489045821,
+      "pub_max_rt": 20400.02087187767,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.0881992054174647,
+      "instance_sha256": "41657f17016903dd3426c68b45e1f15b6cd55726e23bb5cd9b36a1bf7e945ac3",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 11,
+        "max_load": 9,
+        "cost_float": 229488.84468900948,
+        "cost_exact_float": 229488.84468900962,
+        "geom_crossings": 0,
+        "num_terminal_edges": 84
+      },
+      "phaseA_runtime": 120.06024694442749,
+      "phaseB_runtime": 117.00029802322388,
+      "cumulative_runtime": 237.06054496765137,
+      "rerun_in_phaseB": true,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45774,
+      "name": "Dogger Bank A",
+      "T": 95,
+      "R": 1,
+      "topology": "radial",
+      "cap": 10,
+      "min_f": 10,
+      "max_f": 11,
+      "cplex_obj": 220699.3596998,
+      "cplex_bnd": 219264.61360217477,
+      "cplex_rt": 20400.047569990158,
+      "cplex_gap_pct": 0.6500907386305088,
+      "our_obj": 220704.55503990807,
+      "our_bnd": 218877.49873234026,
+      "our_gap_pct": 0.8278289984714801,
+      "closed": false,
+      "total_runtime": 120.05019283294678,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 218449.73771573754,
+          "root_lp": 218515.38341225334,
+          "safe_root_lb": 218515.38341225198,
+          "obj": 220704.555039908,
+          "bnd": 218877.49873234026,
+          "n_rci": 1,
+          "n_ext": 9,
+          "nodes": 3,
+          "runtime": 60.076844692230225
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            11,
+            11
+          ],
+          "root_lp0": 220103.9293216269,
+          "root_lp": 220103.9293216269,
+          "safe_root_lb": 220103.9293216263,
+          "obj": 226020.96429307642,
+          "bnd": 220767.11928132642,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 367,
+          "runtime": 59.90355205535889
+        }
+      ],
+      "n_cliques": 260,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 220699.3596998,
+      "pub_best_bnd": 219264.61360217477,
+      "pub_max_rt": 20400.047569990158,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.6500907386305088,
+      "instance_sha256": "8bb05a6eb09c8ea3f541d975b9864dc3db4a0c03ddebf2dde34806605205c8dd",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 10,
+        "max_load": 10,
+        "cost_float": 220704.55503990807,
+        "cost_exact_float": 220704.55503990818,
+        "geom_crossings": 0,
+        "num_terminal_edges": 85
+      },
+      "phaseA_runtime": 120.05019283294678,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.05019283294678,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45261,
+      "name": "Dogger Bank A",
+      "T": 95,
+      "R": 1,
+      "topology": "radial",
+      "cap": 11,
+      "min_f": 9,
+      "max_f": 10,
+      "cplex_obj": 215059.27249649644,
+      "cplex_bnd": 213007.18365608068,
+      "cplex_rt": 20400.018595457077,
+      "cplex_gap_pct": 0.9541968670284562,
+      "our_obj": 218147.42165350748,
+      "our_bnd": 212221.711328088,
+      "our_gap_pct": 2.716378804986082,
+      "closed": false,
+      "total_runtime": 120.0709581375122,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            9,
+            9
+          ],
+          "root_lp0": 211647.91620793086,
+          "root_lp": 211647.91620793086,
+          "safe_root_lb": 211647.91620793045,
+          "obj": 218147.42165350736,
+          "bnd": 212221.711328088,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 152,
+          "runtime": 60.09846878051758
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 212921.8572146374,
+          "root_lp": 212943.0168429769,
+          "safe_root_lb": 212943.01684297598,
+          "obj": 220685.22012892316,
+          "bnd": 213340.1248281313,
+          "n_rci": 1,
+          "n_ext": 20,
+          "nodes": 1,
+          "runtime": 59.89492893218994
+        }
+      ],
+      "n_cliques": 260,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 215059.27249649644,
+      "pub_best_bnd": 213007.18365608068,
+      "pub_max_rt": 20400.018595457077,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.9541968670284562,
+      "instance_sha256": "fc1d6c9b972fbf1eac13cc6a8d0e0a51849af3e206b089abc2790551b7cc3167",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 9,
+        "max_load": 11,
+        "cost_float": 218147.42165350748,
+        "cost_exact_float": 218147.4216535076,
+        "geom_crossings": 0,
+        "num_terminal_edges": 86
+      },
+      "phaseA_runtime": 120.0709581375122,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.0709581375122,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45764,
+      "name": "Moray East.1_OSS",
+      "T": 100,
+      "R": 1,
+      "topology": "radial",
+      "cap": 9,
+      "min_f": 12,
+      "max_f": 13,
+      "cplex_obj": 164286.5240779817,
+      "cplex_bnd": 162271.7250100748,
+      "cplex_rt": 20400.01814365387,
+      "cplex_gap_pct": 1.2263933875371034,
+      "our_obj": 170107.37204333206,
+      "our_bnd": 161897.8596432532,
+      "our_gap_pct": 4.826076789892216,
+      "closed": false,
+      "total_runtime": 120.72574830055237,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            12,
+            12
+          ],
+          "root_lp0": 161084.14870011638,
+          "root_lp": 161084.14870011638,
+          "safe_root_lb": 161084.14870011606,
+          "obj": 175024.58556312937,
+          "bnd": 161897.8596432532,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 76,
+          "runtime": 60.055574893951416
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 161594.84316509328,
+          "root_lp": 161617.22440470595,
+          "safe_root_lb": 161617.22440470563,
+          "obj": 170107.3720433322,
+          "bnd": 162333.2319964668,
+          "n_rci": 0,
+          "n_ext": 4,
+          "nodes": 16,
+          "runtime": 60.51801800727844
+        }
+      ],
+      "n_cliques": 335,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 164286.5240779817,
+      "pub_best_bnd": 162271.7250100748,
+      "pub_max_rt": 20400.01814365387,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.2263933875371034,
+      "instance_sha256": "e54ff9a5b1dfb14b614e2db8995c0c7e34d505a031461359fbd0c4136d771fa2",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 13,
+        "max_load": 9,
+        "cost_float": 170107.37204333206,
+        "cost_exact_float": 170107.3720433321,
+        "geom_crossings": 0,
+        "num_terminal_edges": 87
+      },
+      "phaseA_runtime": 120.72574830055237,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.72574830055237,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 40535,
+      "name": "Sofia",
+      "T": 100,
+      "R": 1,
+      "topology": "radial",
+      "cap": 10,
+      "min_f": 10,
+      "max_f": 11,
+      "cplex_obj": 237523.83582457012,
+      "cplex_bnd": 235335.8177310841,
+      "cplex_rt": 20400.03491640091,
+      "cplex_gap_pct": 0.9211783254890037,
+      "our_obj": 239992.01448513888,
+      "our_bnd": 234682.96993613633,
+      "our_gap_pct": 2.2121755010858073,
+      "closed": false,
+      "total_runtime": 120.04948711395264,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            10,
+            10
+          ],
+          "root_lp0": 234479.61332573602,
+          "root_lp": 234479.61332573602,
+          "safe_root_lb": 234479.61332573486,
+          "obj": 239992.01448513896,
+          "bnd": 234682.96993613633,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 370,
+          "runtime": 60.01764416694641
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            11,
+            11
+          ],
+          "root_lp0": 236721.9968583517,
+          "root_lp": 236721.9968583517,
+          "safe_root_lb": 236721.9968583509,
+          "obj": 240502.31961075796,
+          "bnd": 237159.62074915302,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 422,
+          "runtime": 59.95474410057068
+        }
+      ],
+      "n_cliques": 253,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 237523.83582457012,
+      "pub_best_bnd": 235335.8177310841,
+      "pub_max_rt": 20400.03491640091,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.9211783254890037,
+      "instance_sha256": "4028938ae9e2302edc1eff562c8fd03615f1e8cf8a644268216a2d6ae58115ba",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 10,
+        "max_load": 10,
+        "cost_float": 239992.01448513888,
+        "cost_exact_float": 239992.01448513896,
+        "geom_crossings": 0,
+        "num_terminal_edges": 90
+      },
+      "phaseA_runtime": 120.04948711395264,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.04948711395264,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 42335,
+      "name": "East Anglia ONE",
+      "T": 102,
+      "R": 1,
+      "topology": "radial",
+      "cap": 8,
+      "min_f": 13,
+      "max_f": 14,
+      "our_obj": 121716.75106110077,
+      "our_bnd": 121360.86726122396,
+      "our_gap_pct": 0.29238687097239674,
+      "closed": false,
+      "total_runtime": 227.44675707817078,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 120644.67965496487,
+          "root_lp": 120902.52393624552,
+          "safe_root_lb": 120902.52393622702,
+          "obj": 122882.70425571933,
+          "bnd": 121360.86726122396,
+          "n_rci": 2,
+          "n_ext": 18,
+          "nodes": 2258,
+          "runtime": 204.01638507843018
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            14,
+            14
+          ],
+          "root_lp0": 120119.07320285664,
+          "root_lp": 120996.67657119536,
+          "safe_root_lb": 120996.67657119485,
+          "obj": 121716.75106110045,
+          "bnd": 121716.75106110045,
+          "n_rci": 6,
+          "n_ext": 35,
+          "nodes": 1,
+          "runtime": 23.30085301399231
+        }
+      ],
+      "n_cliques": 358,
+      "tier": "PhaseB_Polish",
+      "pub_best_obj": 121716.75106110077,
+      "pub_best_bnd": 120985.2670765996,
+      "pub_max_rt": 20400.038411855698,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.6009723214958105,
+      "instance_sha256": "66fa5c4a3ca3f71c6c1b3235496c92cb472f8f93e68d4b596859758dee53b28b",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 14,
+        "max_load": 8,
+        "cost_float": 121716.75106110077,
+        "cost_exact_float": 121716.75106110077,
+        "geom_crossings": 0,
+        "num_terminal_edges": 88
+      },
+      "phaseA_runtime": 85.01952385902405,
+      "phaseB_runtime": 227.44675707817078,
+      "cumulative_runtime": 312.4662809371948,
+      "rerun_in_phaseB": true,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 65,
+      "name": "Greater Gabbard Inner",
+      "T": 102,
+      "R": 1,
+      "topology": "branched",
+      "cap": 7,
+      "min_f": 15,
+      "max_f": null,
+      "cplex_obj": 118297.76824712667,
+      "cplex_bnd": 117503.85060332158,
+      "cplex_rt": 10960.346925258636,
+      "cplex_gap_pct": 0.6711180232467117,
+      "our_obj": 121839.10450228771,
+      "our_bnd": 117432.48958939067,
+      "our_gap_pct": 3.616749261986165,
+      "closed": false,
+      "total_runtime": 120.16835284233093,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            15,
+            15
+          ],
+          "root_lp0": 116991.60768859365,
+          "root_lp": 116991.60768859365,
+          "safe_root_lb": 116991.60768859356,
+          "obj": null,
+          "bnd": 117432.48958939067,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 40.0285918712616
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            16,
+            16
+          ],
+          "root_lp0": 117448.62829291985,
+          "root_lp": 117448.62829291985,
+          "safe_root_lb": 117448.62829291979,
+          "obj": 123204.15612971853,
+          "bnd": 117983.18201663447,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 40.0423641204834
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            17,
+            null
+          ],
+          "root_lp0": 118147.98019852488,
+          "root_lp": 118161.39841067145,
+          "safe_root_lb": 118161.39841067012,
+          "obj": 121839.10450228766,
+          "bnd": 118725.30881273154,
+          "n_rci": 0,
+          "n_ext": 6,
+          "nodes": 250,
+          "runtime": 39.94826698303223
+        }
+      ],
+      "n_cliques": 393,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 118297.76824712667,
+      "pub_best_bnd": 117503.85060332158,
+      "pub_max_rt": 10960.346925258636,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.6711180232467117,
+      "instance_sha256": "89364e0e425e3aaa091748e5e098c90049fe42ccbe02789918c409b74d090dd1",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 17,
+        "max_load": 7,
+        "cost_float": 121839.10450228771,
+        "cost_exact_float": 121839.10450228771,
+        "geom_crossings": 0,
+        "num_terminal_edges": 85
+      },
+      "phaseA_runtime": 120.16835284233093,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.16835284233093,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 69,
+      "name": "Greater Gabbard Inner",
+      "T": 102,
+      "R": 1,
+      "topology": "branched",
+      "cap": 8,
+      "min_f": 13,
+      "max_f": null,
+      "cplex_obj": 113304.53667778257,
+      "cplex_bnd": 112515.92840359821,
+      "cplex_rt": 10964.07246351242,
+      "cplex_gap_pct": 0.6960076774569183,
+      "our_obj": 121796.03993619353,
+      "our_bnd": 112515.22705666085,
+      "our_gap_pct": 7.61996275444974,
+      "closed": false,
+      "total_runtime": 120.07200503349304,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 112156.1757490086,
+          "root_lp": 112156.1757490086,
+          "safe_root_lb": 112156.17574900849,
+          "obj": 128748.41484043113,
+          "bnd": 112515.22705666085,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 40.04998302459717
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            14,
+            14
+          ],
+          "root_lp0": 112742.12045304797,
+          "root_lp": 112810.80389334791,
+          "safe_root_lb": 112810.80389334566,
+          "obj": 121796.03993619354,
+          "bnd": 113102.35216641724,
+          "n_rci": 2,
+          "n_ext": 9,
+          "nodes": 1,
+          "runtime": 39.9782989025116
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            15,
+            null
+          ],
+          "root_lp0": 113505.6755915427,
+          "root_lp": 113530.77433945258,
+          "safe_root_lb": 113530.77433945147,
+          "obj": 129483.55633345617,
+          "bnd": 113901.16580190777,
+          "n_rci": 1,
+          "n_ext": 12,
+          "nodes": 1,
+          "runtime": 39.87657690048218
+        }
+      ],
+      "n_cliques": 393,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 113304.53667778257,
+      "pub_best_bnd": 112515.92840359821,
+      "pub_max_rt": 10964.07246351242,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.6960076774569183,
+      "instance_sha256": "f40d6ee3a1aba35b42b1ae2a795cea9668ec78294e0339282fadddbf89c8bd56",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 14,
+        "max_load": 8,
+        "cost_float": 121796.03993619353,
+        "cost_exact_float": 121796.03993619354,
+        "geom_crossings": 0,
+        "num_terminal_edges": 88
+      },
+      "phaseA_runtime": 120.07200503349304,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.07200503349304,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45461,
+      "name": "Greater Gabbard Inner",
+      "T": 102,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 17,
+      "max_f": 18,
+      "cplex_obj": 125188.70870241006,
+      "cplex_bnd": 124373.68367226119,
+      "cplex_rt": 20400.018530368805,
+      "cplex_gap_pct": 0.6510371730778783,
+      "our_obj": 125188.70870241002,
+      "our_bnd": 125188.70870240996,
+      "our_gap_pct": 4.6495935229937275e-14,
+      "closed": true,
+      "total_runtime": 39.378296852111816,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            17,
+            17
+          ],
+          "root_lp0": 124398.4465859232,
+          "root_lp": 124398.4465859232,
+          "safe_root_lb": 124398.44658592294,
+          "obj": 125188.70870240997,
+          "bnd": 125188.70870240996,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 1,
+          "runtime": 18.767558097839355
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            18,
+            18
+          ],
+          "root_lp0": 124906.17829911373,
+          "root_lp": 124906.17829911373,
+          "safe_root_lb": 124906.17829911369,
+          "obj": 125615.96940250925,
+          "bnd": 125615.96940250922,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 20.515655994415283
+        }
+      ],
+      "n_cliques": 393,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 125188.70870241006,
+      "pub_best_bnd": 124373.68367226119,
+      "pub_max_rt": 20400.018530368805,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.6510371730778783,
+      "instance_sha256": "096cd4d779a08aad81247cd09db303ae2fe340b8d6411518a99e05fc4ac309c9",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 17,
+        "max_load": 6,
+        "cost_float": 125188.70870241002,
+        "cost_exact_float": 125188.70870241002,
+        "geom_crossings": 0,
+        "num_terminal_edges": 85
+      },
+      "phaseA_runtime": 39.378296852111816,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 39.378296852111816,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 44403,
+      "name": "Greater Gabbard Inner",
+      "T": 102,
+      "R": 1,
+      "topology": "radial",
+      "cap": 7,
+      "min_f": 15,
+      "max_f": 16,
+      "cplex_obj": 118666.20489422443,
+      "cplex_bnd": 118027.75892022706,
+      "cplex_rt": 20400.02431344986,
+      "cplex_gap_pct": 0.5380183638353144,
+      "our_obj": 118666.2048942243,
+      "our_bnd": 118666.20489422424,
+      "our_gap_pct": 4.905159052263622e-14,
+      "closed": true,
+      "total_runtime": 112.91775703430176,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            15,
+            15
+          ],
+          "root_lp0": 118068.08975271267,
+          "root_lp": 118094.5282609431,
+          "safe_root_lb": 118094.52826094178,
+          "obj": 118666.20489422424,
+          "bnd": 118666.20489422424,
+          "n_rci": 1,
+          "n_ext": 6,
+          "nodes": 1,
+          "runtime": 39.261552810668945
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            16,
+            16
+          ],
+          "root_lp0": 118615.25382602142,
+          "root_lp": 118630.56661426267,
+          "safe_root_lb": 118630.56661426253,
+          "obj": 119273.88212219796,
+          "bnd": 119273.88212219795,
+          "n_rci": 1,
+          "n_ext": 8,
+          "nodes": 1149,
+          "runtime": 73.54243016242981
+        }
+      ],
+      "n_cliques": 393,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 118666.20489422443,
+      "pub_best_bnd": 118027.75892022706,
+      "pub_max_rt": 20400.02431344986,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.5380183638353144,
+      "instance_sha256": "cd97ecaae1bfe8f7cd3e516541fd61deecde6415370d6de8372a2e2575e35ddd",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 15,
+        "max_load": 7,
+        "cost_float": 118666.2048942243,
+        "cost_exact_float": 118666.20489422431,
+        "geom_crossings": 0,
+        "num_terminal_edges": 87
+      },
+      "phaseA_runtime": 112.91775703430176,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 112.91775703430176,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45856,
+      "name": "Greater Gabbard Inner",
+      "T": 102,
+      "R": 1,
+      "topology": "radial",
+      "cap": 8,
+      "min_f": 13,
+      "max_f": 14,
+      "cplex_obj": 114168.76277423861,
+      "cplex_bnd": 113331.11439179881,
+      "cplex_rt": 20400.017430782318,
+      "cplex_gap_pct": 0.7336931417012881,
+      "our_obj": 115375.40819759571,
+      "our_bnd": 113547.2504895828,
+      "our_gap_pct": 1.5845297854824865,
+      "closed": false,
+      "total_runtime": 120.17362594604492,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            13,
+            13
+          ],
+          "root_lp0": 113379.72236726004,
+          "root_lp": 113384.01976254758,
+          "safe_root_lb": 113384.01976254738,
+          "obj": 115375.40819759571,
+          "bnd": 113547.2504895828,
+          "n_rci": 1,
+          "n_ext": 12,
+          "nodes": 260,
+          "runtime": 60.0673348903656
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            14,
+            14
+          ],
+          "root_lp0": 113924.34554800055,
+          "root_lp": 113935.96486005589,
+          "safe_root_lb": 113935.96486005578,
+          "obj": 115986.52950279394,
+          "bnd": 114124.78259744075,
+          "n_rci": 1,
+          "n_ext": 12,
+          "nodes": 327,
+          "runtime": 59.99236512184143
+        }
+      ],
+      "n_cliques": 393,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 114168.76277423861,
+      "pub_best_bnd": 113331.11439179881,
+      "pub_max_rt": 20400.017430782318,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.7336931417012881,
+      "instance_sha256": "c23f326551d66508af9e1943e3126aa5d211f1d4a2d59108c0f5194b9ee0e676",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 13,
+        "max_load": 8,
+        "cost_float": 115375.40819759571,
+        "cost_exact_float": 115375.40819759571,
+        "geom_crossings": 0,
+        "num_terminal_edges": 89
+      },
+      "phaseA_runtime": 120.17362594604492,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.17362594604492,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45785,
+      "name": "West of Duddon Sands",
+      "T": 108,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 18,
+      "max_f": 19,
+      "cplex_obj": 110406.60174446658,
+      "cplex_bnd": 109628.8936344644,
+      "cplex_rt": 20400.021097898483,
+      "cplex_gap_pct": 0.7044036295964998,
+      "our_obj": 110406.6017444666,
+      "our_bnd": 110406.60174446653,
+      "our_gap_pct": 6.590147236868546e-14,
+      "closed": true,
+      "total_runtime": 49.96399211883545,
+      "branches": [
+        {
+          "status": "Optimal",
+          "F_range": [
+            18,
+            18
+          ],
+          "root_lp0": 109878.72072651953,
+          "root_lp": 109878.72072651953,
+          "safe_root_lb": 109878.72072651949,
+          "obj": 110560.2057937731,
+          "bnd": 110560.2057937731,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 662,
+          "runtime": 32.45226216316223
+        },
+        {
+          "status": "Optimal",
+          "F_range": [
+            19,
+            19
+          ],
+          "root_lp0": 110006.44376753131,
+          "root_lp": 110006.44376753131,
+          "safe_root_lb": 110006.44376753127,
+          "obj": 110406.60174446653,
+          "bnd": 110406.60174446653,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 17.37997579574585
+        }
+      ],
+      "n_cliques": 394,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 110406.60174446658,
+      "pub_best_bnd": 109628.8936344644,
+      "pub_max_rt": 20400.021097898483,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.7044036295964998,
+      "instance_sha256": "8e011648fe615a383b0f93cd16f38aea82c390a7f86728cbd38df83756c2b74d",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 19,
+        "max_load": 6,
+        "cost_float": 110406.6017444666,
+        "cost_exact_float": 110406.60174446659,
+        "geom_crossings": 0,
+        "num_terminal_edges": 89
+      },
+      "phaseA_runtime": 49.96399211883545,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 49.96399211883545,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45848,
+      "name": "Hornsea Two West",
+      "T": 110,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 19,
+      "max_f": 20,
+      "our_obj": 237808.18732297843,
+      "our_bnd": 236907.64779951324,
+      "our_gap_pct": 0.3786831452704005,
+      "closed": false,
+      "total_runtime": 240.0504150390625,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            19,
+            19
+          ],
+          "root_lp0": 234943.88169111067,
+          "root_lp": 235513.76382461336,
+          "safe_root_lb": 235513.76382460463,
+          "obj": 237808.1873229787,
+          "bnd": 236907.64779951324,
+          "n_rci": 4,
+          "n_ext": 13,
+          "nodes": 5895,
+          "runtime": 204.01533794403076
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            20,
+            20
+          ],
+          "root_lp0": 235838.40097188845,
+          "root_lp": 236164.56956231408,
+          "safe_root_lb": 236164.56956231387,
+          "obj": 239029.8403265001,
+          "bnd": 236940.7795556727,
+          "n_rci": 3,
+          "n_ext": 6,
+          "nodes": 378,
+          "runtime": 35.96577000617981
+        }
+      ],
+      "n_cliques": 396,
+      "tier": "PhaseB_Polish",
+      "pub_best_obj": 237808.18732297854,
+      "pub_best_bnd": 233125.44051796716,
+      "pub_max_rt": 20400.014551639557,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.9691276644952187,
+      "instance_sha256": "fd6d2588662216691cd5f02ce2315a1acd22ccf762c8771b6fbc2c324ea6ed25",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 19,
+        "max_load": 6,
+        "cost_float": 237808.18732297843,
+        "cost_exact_float": 237808.18732297854,
+        "geom_crossings": 0,
+        "num_terminal_edges": 91
+      },
+      "phaseA_runtime": 120.1594409942627,
+      "phaseB_runtime": 240.0504150390625,
+      "cumulative_runtime": 360.2098560333252,
+      "rerun_in_phaseB": true,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 44466,
+      "name": "Hornsea Two West",
+      "T": 110,
+      "R": 1,
+      "topology": "radial",
+      "cap": 7,
+      "min_f": 16,
+      "max_f": 17,
+      "cplex_obj": 217579.50438288663,
+      "cplex_bnd": 212998.13218595955,
+      "cplex_rt": 20400.018518447876,
+      "cplex_gap_pct": 2.1056083429921744,
+      "our_obj": 222643.10110542193,
+      "our_bnd": 216091.83978376735,
+      "our_gap_pct": 2.9424946423794816,
+      "closed": false,
+      "total_runtime": 120.11303925514221,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            16,
+            16
+          ],
+          "root_lp0": 215470.83800541752,
+          "root_lp": 215470.83800541752,
+          "safe_root_lb": 215470.83800541714,
+          "obj": 224033.61774548524,
+          "bnd": 216091.83978376735,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 492,
+          "runtime": 60.05240297317505
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            17,
+            17
+          ],
+          "root_lp0": 215913.94715526557,
+          "root_lp": 215967.9882465104,
+          "safe_root_lb": 215967.98824650943,
+          "obj": 222643.1011054223,
+          "bnd": 216348.93119894556,
+          "n_rci": 1,
+          "n_ext": 5,
+          "nodes": 660,
+          "runtime": 59.901694774627686
+        }
+      ],
+      "n_cliques": 396,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 217579.50438288663,
+      "pub_best_bnd": 212998.13218595955,
+      "pub_max_rt": 20400.018518447876,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 2.1056083429921744,
+      "instance_sha256": "b4d0add947f99f93247b8d04c845809edeafce53b6691747174b24b4eaeadb51",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 17,
+        "max_load": 7,
+        "cost_float": 222643.10110542193,
+        "cost_exact_float": 222643.101105422,
+        "geom_crossings": 0,
+        "num_terminal_edges": 93
+      },
+      "phaseA_runtime": 120.11303925514221,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.11303925514221,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 33027,
+      "name": "Seagreen",
+      "T": 114,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 19,
+      "max_f": 20,
+      "our_obj": 259968.61637415655,
+      "our_bnd": 258531.82366843044,
+      "our_gap_pct": 0.5526792909718862,
+      "closed": false,
+      "total_runtime": 180.08749890327454,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            19,
+            19
+          ],
+          "root_lp0": 257590.94081150013,
+          "root_lp": 257590.94081150013,
+          "safe_root_lb": 257590.94081150007,
+          "obj": 260557.4107513937,
+          "bnd": 259217.93446133845,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 5320,
+          "runtime": 153.32402515411377
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            20,
+            20
+          ],
+          "root_lp0": 257505.3464044804,
+          "root_lp": 257505.3464044804,
+          "safe_root_lb": 257505.3464044802,
+          "obj": 259968.61637415655,
+          "bnd": 258531.82366843044,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 163,
+          "runtime": 26.61649489402771
+        }
+      ],
+      "n_cliques": 386,
+      "tier": "PhaseB_Polish",
+      "pub_best_obj": 260478.64751229627,
+      "pub_best_bnd": 256786.90902991043,
+      "pub_max_rt": 20400.01357150078,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.4172902530183673,
+      "instance_sha256": "0cc0e49ad277f44bca80d440dc3df4d1f9e8e98d2d74ae50574663c37db0d996",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 20,
+        "max_load": 6,
+        "cost_float": 259968.61637415655,
+        "cost_exact_float": 259968.61637415664,
+        "geom_crossings": 0,
+        "num_terminal_edges": 94
+      },
+      "phaseA_runtime": 0.0,
+      "phaseB_runtime": 180.08749890327454,
+      "cumulative_runtime": 180.08749890327454,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 45711,
+      "name": "Rampion",
+      "T": 116,
+      "R": 1,
+      "topology": "radial",
+      "cap": 6,
+      "min_f": 20,
+      "max_f": 21,
+      "our_obj": 131657.5884138152,
+      "our_bnd": 130964.40042243226,
+      "our_gap_pct": 0.5265081942745007,
+      "closed": false,
+      "total_runtime": 180.0114049911499,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            20,
+            20
+          ],
+          "root_lp0": 130626.74881579437,
+          "root_lp": 130702.65966894399,
+          "safe_root_lb": 130702.65966894245,
+          "obj": 131657.58841381726,
+          "bnd": 131082.1536232719,
+          "n_rci": 4,
+          "n_ext": 12,
+          "nodes": 4140,
+          "runtime": 153.09504795074463
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            21,
+            21
+          ],
+          "root_lp0": 130686.33623819175,
+          "root_lp": 130740.15356789091,
+          "safe_root_lb": 130740.15356789081,
+          "obj": 133706.32620021296,
+          "bnd": 130964.40042243226,
+          "n_rci": 1,
+          "n_ext": 4,
+          "nodes": 1,
+          "runtime": 26.841624975204468
+        }
+      ],
+      "n_cliques": 456,
+      "tier": "PhaseB_Polish",
+      "pub_best_obj": 131394.29255792015,
+      "pub_best_bnd": 129779.87952392903,
+      "pub_max_rt": 20400.014540672302,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.2286782040243251,
+      "instance_sha256": "6654b714f62be21e4ff0f1666840f295fa0a28209ca4923e2c7c173dcab300ff",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 20,
+        "max_load": 6,
+        "cost_float": 131657.5884138152,
+        "cost_exact_float": 131657.5884138152,
+        "geom_crossings": 0,
+        "num_terminal_edges": 96
+      },
+      "phaseA_runtime": 0.0,
+      "phaseB_runtime": 180.0114049911499,
+      "cumulative_runtime": 180.0114049911499,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 58,
+      "name": "Borssele",
+      "T": 173,
+      "R": 2,
+      "topology": "branched",
+      "cap": 9,
+      "min_f": 20,
+      "max_f": null,
+      "cplex_obj": 258925.39073614607,
+      "cplex_bnd": 256203.74065851883,
+      "cplex_rt": 11086.094584465027,
+      "cplex_gap_pct": 1.0511329421534792,
+      "our_obj": 1065831.750677014,
+      "our_bnd": 52889.46392010464,
+      "our_gap_pct": 95.03772862025274,
+      "closed": false,
+      "total_runtime": 120.06883406639099,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            20,
+            20
+          ],
+          "root_lp0": 0.0,
+          "root_lp": 0.0,
+          "safe_root_lb": 0.0,
+          "obj": null,
+          "bnd": 52889.46392010464,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 40.06445908546448
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            21,
+            21
+          ],
+          "root_lp0": 0.0,
+          "root_lp": 0.0,
+          "safe_root_lb": 0.0,
+          "obj": null,
+          "bnd": 60083.22472229149,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 40.03321313858032
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            22,
+            null
+          ],
+          "root_lp0": 0.0,
+          "root_lp": 0.0,
+          "safe_root_lb": 0.0,
+          "obj": 1065831.7506770138,
+          "bnd": 60083.22472229149,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 39.95234417915344
+        }
+      ],
+      "n_cliques": 652,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 258925.39073614607,
+      "pub_best_bnd": 256203.74065851883,
+      "pub_max_rt": 11086.094584465027,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 1.0511329421534792,
+      "instance_sha256": "8d4c5b53b918ca0ab156fdf414700b79351f8456209d23b7ae24bbcfd383a3bc",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 164,
+        "max_load": 3,
+        "cost_float": 1065831.750677014,
+        "cost_exact_float": 1065831.7506770138,
+        "geom_crossings": 0,
+        "num_terminal_edges": 9
+      },
+      "phaseA_runtime": 120.06883406639099,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.06883406639099,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 59,
+      "name": "Borssele",
+      "T": 173,
+      "R": 2,
+      "topology": "branched",
+      "cap": 10,
+      "min_f": 18,
+      "max_f": null,
+      "cplex_obj": 252661.16820058244,
+      "cplex_bnd": 250676.70655102047,
+      "cplex_rt": 11128.167655706406,
+      "cplex_gap_pct": 0.7854240775086371,
+      "our_obj": 1048130.3778628684,
+      "our_bnd": 33851.67022157824,
+      "our_gap_pct": 96.77028059327871,
+      "closed": false,
+      "total_runtime": 120.1240758895874,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            18,
+            18
+          ],
+          "root_lp0": 0.0,
+          "root_lp": 0.0,
+          "safe_root_lb": 0.0,
+          "obj": null,
+          "bnd": 52889.46392010464,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 40.08194875717163
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            19,
+            19
+          ],
+          "root_lp0": 0.0,
+          "root_lp": 0.0,
+          "safe_root_lb": 0.0,
+          "obj": null,
+          "bnd": 33851.67022157824,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 40.05871295928955
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            20,
+            null
+          ],
+          "root_lp0": 0.0,
+          "root_lp": 0.0,
+          "safe_root_lb": 0.0,
+          "obj": 1048130.3778628682,
+          "bnd": 33851.67022157824,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 39.95719933509827
+        }
+      ],
+      "n_cliques": 652,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 252661.16820058244,
+      "pub_best_bnd": 250676.70655102047,
+      "pub_max_rt": 11128.167655706406,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.7854240775086371,
+      "instance_sha256": "a45e9c0dc18e09c177462a0de870c63932d7e43dbbaa9194b4d975fcaabb013f",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 163,
+        "max_load": 3,
+        "cost_float": 1048130.3778628684,
+        "cost_exact_float": 1048130.3778628682,
+        "geom_crossings": 0,
+        "num_terminal_edges": 10
+      },
+      "phaseA_runtime": 120.1240758895874,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.1240758895874,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 60,
+      "name": "Borssele",
+      "T": 173,
+      "R": 2,
+      "topology": "branched",
+      "cap": 11,
+      "min_f": 16,
+      "max_f": null,
+      "cplex_obj": 248364.04252575862,
+      "cplex_bnd": 246177.55841401915,
+      "cplex_rt": 11116.221884727478,
+      "cplex_gap_pct": 0.8803545350219935,
+      "our_obj": 1027078.7046790812,
+      "our_bnd": 56751.73643294792,
+      "our_gap_pct": 94.47445106451892,
+      "closed": false,
+      "total_runtime": 120.13516211509705,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            16,
+            16
+          ],
+          "root_lp0": 0.0,
+          "root_lp": 0.0,
+          "safe_root_lb": 0.0,
+          "obj": null,
+          "bnd": 72149.78910111095,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 40.126335859298706
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            17,
+            17
+          ],
+          "root_lp0": 0.0,
+          "root_lp": 0.0,
+          "safe_root_lb": 0.0,
+          "obj": null,
+          "bnd": 56751.73643294792,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 40.045284032821655
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            18,
+            null
+          ],
+          "root_lp0": 0.0,
+          "root_lp": 0.0,
+          "safe_root_lb": 0.0,
+          "obj": 1027078.7046790811,
+          "bnd": 56751.73643294792,
+          "n_rci": 0,
+          "n_ext": 0,
+          "nodes": 0,
+          "runtime": 39.931605100631714
+        }
+      ],
+      "n_cliques": 652,
+      "tier": "A3_Hard_Flagships",
+      "pub_best_obj": 248364.04252575862,
+      "pub_best_bnd": 246177.55841401915,
+      "pub_max_rt": 11116.221884727478,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.8803545350219935,
+      "instance_sha256": "f6554d74f7324f59e3f57a850a0fa8a7c65355ec444dd0f0a6f6d7e1c67d3e57",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 162,
+        "max_load": 4,
+        "cost_float": 1027078.7046790812,
+        "cost_exact_float": 1027078.7046790811,
+        "geom_crossings": 0,
+        "num_terminal_edges": 11
+      },
+      "phaseA_runtime": 120.13516211509705,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.13516211509705,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    },
+    {
+      "rid": 95,
+      "name": "Hornsea One",
+      "T": 174,
+      "R": 3,
+      "topology": "branched",
+      "cap": 8,
+      "min_f": 22,
+      "max_f": null,
+      "cplex_obj": 263463.19660181593,
+      "cplex_bnd": 261967.16183048158,
+      "cplex_rt": 11071.92622590065,
+      "cplex_gap_pct": 0.5678344416337501,
+      "our_obj": 893885.4173982928,
+      "our_bnd": 261301.82112301048,
+      "our_gap_pct": 70.76786173740868,
+      "closed": false,
+      "total_runtime": 120.10715818405151,
+      "branches": [
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            22,
+            22
+          ],
+          "root_lp0": 258702.8184996472,
+          "root_lp": 260087.62935680596,
+          "safe_root_lb": 260087.62935680346,
+          "obj": null,
+          "bnd": 261470.91068309674,
+          "n_rci": 12,
+          "n_ext": 83,
+          "nodes": 0,
+          "runtime": 40.12484788894653
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            23,
+            23
+          ],
+          "root_lp0": 259398.11564778828,
+          "root_lp": 260316.27164162518,
+          "safe_root_lb": 260316.27164162055,
+          "obj": null,
+          "bnd": 261301.82112301048,
+          "n_rci": 9,
+          "n_ext": 75,
+          "nodes": 0,
+          "runtime": 40.00494384765625
+        },
+        {
+          "status": "Time limit reached",
+          "F_range": [
+            24,
+            null
+          ],
+          "root_lp0": 260254.4290996152,
+          "root_lp": 261136.18237659775,
+          "safe_root_lb": 261136.1823765866,
+          "obj": 893885.4173982932,
+          "bnd": 262048.27753117017,
+          "n_rci": 9,
+          "n_ext": 75,
+          "nodes": 0,
+          "runtime": 39.92815899848938
+        }
+      ],
+      "n_cliques": 590,
+      "tier": "A2_NorthSea_Complete",
+      "pub_best_obj": 263463.19660181593,
+      "pub_best_bnd": 261967.16183048158,
+      "pub_max_rt": 11071.92622590065,
+      "pub_solvers": "MILP.pyomo.cplex",
+      "pub_gap_pct": 0.5678344416337501,
+      "instance_sha256": "05fc439333e8bfd408b718d65d913b591e6c2ee1158a2afc93f01462fc2d3bb7",
+      "verified_primal": {
+        "ok": true,
+        "errors": [],
+        "feeders": 153,
+        "max_load": 8,
+        "cost_float": 893885.4173982928,
+        "cost_exact_float": 893885.4173982932,
+        "geom_crossings": 0,
+        "num_terminal_edges": 21
+      },
+      "phaseA_runtime": 120.10715818405151,
+      "phaseB_runtime": 0.0,
+      "cumulative_runtime": 120.10715818405151,
+      "rerun_in_phaseB": false,
+      "phase_versions": [
+        "archived_pre_fix"
+      ]
+    }
+  ]
+}

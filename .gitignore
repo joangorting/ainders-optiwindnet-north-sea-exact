@@ -1,0 +1,14 @@
+# Python environments & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Third-party upstream inputs (fetched separately; see README.md)
+data/
+OptiWindNet/
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*.swo

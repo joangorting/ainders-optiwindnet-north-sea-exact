@@ -1,0 +1,95 @@
+{
+  "max_abs_diff_m": 1.2543750926852226e-08,
+  "records": [
+    {
+      "rid": 45865,
+      "name": "Horns Rev 1",
+      "topo": "radial",
+      "cap": 5,
+      "standalone_scf_lp": 75201.0069718229,
+      "native_optiwindnet_lp": 75201.0069718229,
+      "abs_diff_m": 0.0
+    },
+    {
+      "rid": 44414,
+      "name": "Horns Rev 1",
+      "topo": "radial",
+      "cap": 6,
+      "standalone_scf_lp": 67199.41446763862,
+      "native_optiwindnet_lp": 67199.41446763863,
+      "abs_diff_m": 1.4551915228366852e-11
+    },
+    {
+      "rid": 105,
+      "name": "Horns Rev 1",
+      "topo": "branched",
+      "cap": 5,
+      "standalone_scf_lp": 75200.88901534946,
+      "native_optiwindnet_lp": 75200.88901534946,
+      "abs_diff_m": 0.0
+    },
+    {
+      "rid": 128,
+      "name": "Horns Rev 1",
+      "topo": "branched",
+      "cap": 6,
+      "standalone_scf_lp": 67199.06959600587,
+      "native_optiwindnet_lp": 67199.06959600584,
+      "abs_diff_m": 2.9103830456733704e-11
+    },
+    {
+      "rid": 45876,
+      "name": "R\u00f8dsand 2",
+      "topo": "radial",
+      "cap": 6,
+      "standalone_scf_lp": 76685.57930034991,
+      "native_optiwindnet_lp": 76685.57930034991,
+      "abs_diff_m": 0.0
+    },
+    {
+      "rid": 45786,
+      "name": "Anholt",
+      "topo": "radial",
+      "cap": 6,
+      "standalone_scf_lp": 164244.45762965205,
+      "native_optiwindnet_lp": 164244.4576296395,
+      "abs_diff_m": 1.2543750926852226e-08
+    },
+    {
+      "rid": 45840,
+      "name": "Race Bank.1_OSS",
+      "topo": "radial",
+      "cap": 6,
+      "standalone_scf_lp": 94855.59309198093,
+      "native_optiwindnet_lp": 94855.5930919809,
+      "abs_diff_m": 2.9103830456733704e-11
+    },
+    {
+      "rid": 36981,
+      "name": "Belwind",
+      "topo": "radial",
+      "cap": 8,
+      "standalone_scf_lp": 33941.98981666539,
+      "native_optiwindnet_lp": 33941.98981666539,
+      "abs_diff_m": 0.0
+    },
+    {
+      "rid": 22174,
+      "name": "Belwind",
+      "topo": "branched",
+      "cap": 9,
+      "standalone_scf_lp": 32224.140223682527,
+      "native_optiwindnet_lp": 32224.140223682527,
+      "abs_diff_m": 0.0
+    },
+    {
+      "rid": 35263,
+      "name": "Amrumbank West",
+      "topo": "radial",
+      "cap": 6,
+      "standalone_scf_lp": 64474.405117415015,
+      "native_optiwindnet_lp": 64474.405117415015,
+      "abs_diff_m": 0.0
+    }
+  ]
+}
