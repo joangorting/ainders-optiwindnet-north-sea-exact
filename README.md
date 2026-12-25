@@ -122,3 +122,7 @@ cd paper && TZ=UTC SOURCE_DATE_EPOCH=1700000000 tectonic -Z deterministic-mode d
 ```
 
 *Note on Frozen Logs vs. Fresh Regeneration:* The archived Phase A+B MIP logs (`phaseA_results.jsonl`, `phaseB_results.jsonl`, `merged_summary.json`) were recorded prior to removing a factor-of-2 scaling bug in heuristic contracted-graph weights inside `separate_cuts` (which only missed valid cuts without affecting feasibility or optima), whereas the shipped `src/polyhedral_solver.py`, `ablation_results.json`, `certs/cert_*.json`, and `src/test_rci_ext_active_cert.py` all use the fixed separator. Re-running the time-limited 4-thread MIP runs from scratch therefore uses the stronger separator and reflects multi-threaded scheduling variance.
+
+## AI-Assisted Research & Verification Disclosure
+
+This work was conducted by **Anders Houlberg** (Research Lead, Ainders Math Lab, Copenhagen, Denmark) using Ainders Math Lab's AI-assisted mathematical research and formal-verification workflow, covering literature analysis, search-heuristic engineering, formalization, code synthesis, and independent multi-model adversarial review. Every mathematical claim and certificate in this repository is independently machine-checked by formal proof kernels and/or deterministic external verifiers, and the human author takes full responsibility for the release.
